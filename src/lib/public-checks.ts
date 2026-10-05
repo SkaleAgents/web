@@ -409,12 +409,12 @@ jobs:
     ruleId: "SEC003",
     area: "Security",
     title: "Private key material in source",
-    looksFor: "A private key block in the submitted text, such as a line that starts with -----BEGIN PRIVATE KEY-----.",
+    looksFor: "A private key block in the submitted text. The scanner matches an RSA, EC, OpenSSH, DSA, or generic private key header.",
     needs: "The text you paste or send. The check does not read a secret store.",
     finding: "Critical severity. The suggested next step is to revoke the key and load a replacement from a secret store.",
     limit: "A public certificate, and the words private key in a comment, are not this finding. The check does not return the key material.",
     exampleLabel: "Header that this check is written to notice",
-    example: "-----BEGIN PRIVATE KEY-----",
+    example: "An RSA, EC, OpenSSH, DSA, or generic private key header",
   },
 ];
 
