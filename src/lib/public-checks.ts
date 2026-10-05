@@ -402,7 +402,7 @@ jobs:
     finding: "Critical severity. The suggested next step is to remove the key from source, rotate it, and check repository history.",
     limit: "AKIA on its own, without 16 following characters, is not this finding. The check does not print the matched value.",
     exampleLabel: "Pattern that this check is written to notice",
-    example: "AKIAIOSFODNN7EXAMPLE",
+    example: "AKIA then 16 letters or digits",
   },
   {
     slug: "private-key-material-in-source",
