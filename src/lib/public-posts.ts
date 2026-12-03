@@ -18,6 +18,35 @@ export type PublicPost = {
 
 export const publicPosts: readonly PublicPost[] = [
   {
+    slug: "give-outbound-calls-a-timeout",
+    title: "Give outbound calls a timeout",
+    description: "A timeout of 0 means wait forever. Set a finite connect and read timeout on the client, then prove it fires against a listener that never answers.",
+    date: "2026-12-28",
+    publishAt: "2026-12-28T10:52:00+06:00",
+    summary: "A request with no timeout waits as long as the other end keeps the socket open. The line that causes it is short, and you can test the fix on your own machine in a minute.",
+    sections: [
+      {
+        heading: "Zero means wait forever",
+        paragraphs: [
+          "In Go, `http.Client{Timeout: 0}` is not a fast timeout. A zero timeout means none, so the request waits until the other end answers or the connection drops. Python's `requests` behaves the same when you leave the argument off: with no timeout, the call has no time limit. A plain `curl` will also sit on a server that holds the connection open.",
+          "The disabled-timeout check reads source text for a timeout set to 0, false, or none. It reads the text you paste, not a running process, so a limit that lives only in the running process is outside it. A finding means the line is in the file. It does not mean the service is hanging right now.",
+        ],
+      },
+      {
+        heading: "Set it on the client, then watch it fire",
+        paragraphs: [
+          "Write two numbers: how long to wait for the connection, and how long to wait for the response. `requests` takes `timeout=5` and applies it to both, or `(3, 10)` to split them. The read timeout covers the server that accepted the connection and then went quiet, which is the failure that hangs a worker. Keep the number above your slowest good call, or you turn a working request into an error.",
+          "Prove it with a listener that never answers. Run `nc -l 9999`, which accepts on port 9999 and writes nothing, then point the client at `http://127.0.0.1:9999/` and time the call. Without a timeout it hangs until you interrupt it. With one, it fails in about the number you wrote. Do that once per client before it merges, and log the value you set next to the URL, because the next person reading the log will want to know which limit fired.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/checks/disabled-timeout", label: "Disabled timeout" },
+      { href: "/checks/retry-and-timeout-patterns", label: "Retry and timeout patterns" },
+      { href: "/prompts", label: "Prompt library" },
+    ],
+  },
+  {
     slug: "which-dependency-scanner-should-you-use",
     title: "Which dependency scanner should you use",
     description: "Test each dependency scanner on one known-vulnerable pin, then break its lookup and read the exit code. Keep the one that fails the build when it should.",
