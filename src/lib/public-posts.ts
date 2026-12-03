@@ -18,6 +18,35 @@ export type PublicPost = {
 
 export const publicPosts: readonly PublicPost[] = [
   {
+    slug: "a-connection-pool-of-one-queues-every-request",
+    title: "A connection pool of 1 queues every request",
+    description: "A pool capped at one connection makes every request wait for the one before it. Raise the number, then prove the second call no longer waits.",
+    date: "2027-01-04",
+    publishAt: "2027-01-04T10:31:00+06:00",
+    summary: "One connection in the pool means one request at a time. The second request is not slow because your query is slow, it is waiting for a connection that another request is holding.",
+    sections: [
+      {
+        heading: "The pool size is the queue",
+        paragraphs: [
+          "The line is `pool_size=1` in SQLAlchemy, `maximumPoolSize=1` in HikariCP, or `new Pool({ max: 1 })` in node-postgres. Each one leaves the application a single connection. Two requests arrive, the second waits until the first commits or rolls back, and its measured latency becomes the first request's remaining work plus its own.",
+          "The one-connection-pool check reads pasted source text for a pool capped at one, and calls it high severity. It reads the text, not a live pool, so a limit that comes from a library default and never appears in your code is outside it. A finding means the line is in the file. It does not mean the pool is the reason a request is slow.",
+        ],
+      },
+      {
+        heading: "Prove it with two calls at once",
+        paragraphs: [
+          "Run two requests through the same code path and make the query slow enough to overlap. `SELECT pg_sleep(2)` works in Postgres. Fire both with `curl -s -o /dev/null -w '%{time_total}\\n' http://127.0.0.1:8000/health &` twice and read the two timings. With a pool of one, the second finishes at roughly twice the sleep. With a pool of four, both finish at about the sleep.",
+          "Then size it against the database, not against hope. Postgres has `max_connections`, and every app instance opens its own pool, so three replicas at 20 is 60 connections before anything else connects. Set a number you can explain, watch for waits and timeouts, and leave a timeout on the checkout too, so a saturated pool fails instead of hanging.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/checks/one-connection-pool", label: "One-connection pool" },
+      { href: "/checks/disabled-timeout", label: "Disabled timeout" },
+      { href: "/prompts", label: "Prompt library" },
+    ],
+  },
+  {
     slug: "give-outbound-calls-a-timeout",
     title: "Give outbound calls a timeout",
     description: "A timeout of 0 means wait forever. Set a finite connect and read timeout on the client, then prove it fires against a listener that never answers.",
