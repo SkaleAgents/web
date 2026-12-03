@@ -117,6 +117,153 @@ Use only the lockfile I give you. If the lockfile is not in the chat, ask for it
 
 Skip medium and low findings unless I ask. Skip packages the tool did not check.`,
   },
+  {
+    slug: "single-replica-review",
+    title: "Single replica review",
+    summary: "A checklist for finding the deploy settings that turn one failed replica into a full outage.",
+    audience: "You are about to deploy a service and want to know what happens when the one replica serving traffic goes down.",
+    outcome: "A short list of single points of failure in the manifest, each with the field that causes it and the change that removes it.",
+    checklist: [
+      "A workload sets replicas to 1, or leaves replicas unset, with no autoscaler that raises it.",
+      "A serving container has no readiness probe, so traffic reaches a process that cannot answer yet.",
+      "A long-running container has no liveness probe, so a hung process is never restarted.",
+      "The deploy strategy is Recreate, or a rolling update allows every pod to be unavailable at once.",
+      "Sessions, uploads, or queue state live on the instance's local disk and vanish with it.",
+      "Replicas sit in one zone or on one node, so they fail together.",
+      "The database or cache behind the service is a single node with no failover.",
+    ],
+    promptTitle: "Single replica review",
+    prompt: `Review the deploy files I paste for single points of failure.
+
+Use only the manifests and infrastructure files I give you. If the autoscaler, the database definition, or the ingress lives in another file, ask for it before you call the service redundant.
+
+For each finding:
+- Quote the resource and the field.
+- Say what fails when that one component goes down.
+- Give one change as a diff, and how to confirm it after apply.
+
+Order findings by what takes the service down first. Skip anything you cannot point at in the text.
+
+If the SkaleAgents MCP server is connected, call scan_iac on the files first. If it is not, run: npx -y @skaleagents/swarm scan <path>`,
+  },
+  {
+    slug: "public-database-review",
+    title: "Public database review",
+    summary: "A checklist for finding every path that makes a database reachable from the internet in a deploy change.",
+    audience: "You are about to push a Terraform or deploy change that touches a database, a security group, or a subnet.",
+    outcome: "Every route from the internet to the database in the change, with the line that opens each one and the order to close them.",
+    checklist: [
+      "A database sets publicly_accessible to true, or enables public network access on its managed service.",
+      "A security group rule opens a database port (3306, 5432, 6379, 9200, 27017) to 0.0.0.0/0 or ::/0.",
+      "A database group accepts traffic from an application group that is itself open to the internet.",
+      "The database sits in a subnet whose route table sends 0.0.0.0/0 to an internet gateway.",
+      "A cache or search cluster has a public endpoint.",
+      "A password or connection string is committed next to the exposure.",
+      "Deletion protection, backups, and multi-zone failover are off on the same database.",
+    ],
+    promptTitle: "Public database review",
+    prompt: `Review the infrastructure change I paste for anything that makes a database reachable from the internet.
+
+Use only the files I give you. Read the database, security group, subnet, and route table together. If one of them is missing, ask for it before you name a finding.
+
+For each path:
+- Quote the resource and the line that opens it.
+- Name the other resources the path depends on, such as the security group and the route.
+- Say which fix closes the path, and which fixes are only needed if the first one is skipped.
+
+Report the paths as one list, not one list per resource. Skip style notes.
+
+If the SkaleAgents MCP server is connected, call scan_iac on the changed files first. If it is not, run: npx -y @skaleagents/swarm scan --changed`,
+  },
+  {
+    slug: "pre-deploy-reliability-review",
+    title: "Pre-deploy reliability review",
+    summary: "A checklist that asks one question before a deploy: if any single component fails, does the service keep serving traffic?",
+    audience: "You are about to ship a service and want a short review of the config in the change, not a general architecture talk.",
+    outcome: "Findings ordered by what would take the service down first, each with the failure it predicts and the field to change.",
+    checklist: [
+      "More than one replica, spread across zones or nodes.",
+      "Readiness and liveness probes on every serving container.",
+      "The load balancer health check matches the real health endpoint.",
+      "A rolling update with a bounded maxUnavailable, and a graceful shutdown so in-flight requests finish.",
+      "The database has a standby or managed failover, and backups are on.",
+      "Every outbound call has a timeout, so one slow dependency cannot exhaust the workers.",
+      "Migrations are safe to run before or after the code, not only at one moment.",
+      "A rollback path that does not depend on the component being rolled back.",
+      "An alert on a user-visible symptom, not only on CPU.",
+    ],
+    promptTitle: "Pre-deploy reliability review",
+    prompt: `Run a pre-deploy reliability review on the change I paste.
+
+Ask one question of every component: if this fails, does the service keep serving traffic?
+
+Use only the files I give you. If a deployment, service, ingress, or database definition is missing, ask for it before you rate that part.
+
+For each finding:
+- Name the component and quote the field.
+- Say the failure it predicts, in one sentence.
+- Give severity as critical, high, medium, or low, and the change as a diff.
+
+Do not apply anything. Skip findings you cannot point at in the text.
+
+If the SkaleAgents MCP server is connected, call scan_iac on the files and review_architecture for the design. If it is not, run: npx -y @skaleagents/swarm scan --changed`,
+  },
+  {
+    slug: "repeatable-review-notes",
+    title: "Repeatable review notes",
+    summary: "A checklist for making infrastructure review notes the same on every run, so a recheck shows what is new, fixed, or unchanged.",
+    audience: "Your assistant gives a different set of review notes for the same diff, and you cannot tell which ones to trust.",
+    outcome: "A review setup where findings carry a rule id and a location, accepted findings sit in a baseline, and a recheck reports only the change.",
+    checklist: [
+      "The review scope is the diff plus the resources it touches, not whatever the assistant retrieved.",
+      "Each finding has a rule id and a file location, not only a paragraph of prose.",
+      "One severity scale is applied by rule, not by tone.",
+      "Run npx -y @skaleagents/swarm scan --write-baseline .skaleagents-baseline.json once, and commit the file.",
+      "Later runs of npx -y @skaleagents/swarm scan --changed --json report only findings that are not in the baseline.",
+      "A finding you accept on purpose has a skaleagents-ignore comment with a reason on the line above it.",
+      "You compare two runs field by field before you trust a new model or a new prompt.",
+    ],
+    promptTitle: "Repeatable review notes",
+    prompt: `Review the diff I paste, and make the notes repeatable.
+
+Use only the files I give you. Do not write commentary I did not ask for.
+
+Return findings as a table with these columns: rule id, severity, file and line, resource, and one-sentence finding. Use one severity scale: critical, high, medium, low.
+
+If I give you a previous run, add a Delta column with one of: new, fixed, unchanged. Match findings by rule id, file, and resource, not by wording.
+
+If the SkaleAgents MCP server is connected, call scan_iac on the files and use its rule ids. If it is not, run: npx -y @skaleagents/swarm scan --changed --json`,
+  },
+  {
+    slug: "open-ingress-rule-review",
+    title: "Open ingress rule review",
+    summary: "A checklist for catching a 0.0.0.0/0 ingress rule in a Terraform change before it merges.",
+    audience: "An open ingress rule slipped through a deploy, and you want a check on the branch before the next merge.",
+    outcome: "Each rule open to the world in the change, with the port it opens, what sits behind it, and the line it is on.",
+    checklist: [
+      "An ingress rule allows 0.0.0.0/0 or ::/0, and the diff shows the from and to port.",
+      "The port is a management or data port (22, 3389, 3306, 5432, 6379, 9200, 27017), not 80 or 443 behind a load balancer.",
+      "A security group accepts traffic from another group that is itself open.",
+      "A private-looking rule is attached to a resource in a public subnet.",
+      "A managed database, cache, or search cluster has a public access flag.",
+      "The same change adds a wildcard IAM action, an unencrypted store, or a committed secret.",
+      "Run npx -y @skaleagents/swarm scan --changed --fail-on high in CI, so the next one fails the build.",
+    ],
+    promptTitle: "Open ingress rule review",
+    prompt: `Review the Terraform or CloudFormation change I paste for ingress rules open to the internet.
+
+Use only the files I give you. If the resource a rule is attached to is missing, ask for it before you rate the finding.
+
+For each rule:
+- Quote the rule and the line.
+- State the port range and what listens behind it.
+- Say whether the rule is reachable, based on the subnet and route table in the files.
+- Give one change, and how to confirm it after apply.
+
+Then list anything else in the same change that usually travels with it: IAM wildcards, unencrypted storage, committed secrets.
+
+If the SkaleAgents MCP server is connected, call scan_iac on the changed files. If it is not, run: npx -y @skaleagents/swarm scan --changed --fail-on high`,
+  },
 ];
 
 export function publicResourcePath(resource: Pick<PublicResource, "slug">): string {
