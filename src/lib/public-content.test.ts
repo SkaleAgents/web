@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { llmsTxt, markdownDocument } from "./ai-corpus";
 import { blogIndexMarkdown, isPostPublished, postMarkdown, publicPosts, publishedPosts } from "./public-posts";
-import { publicResources } from "./public-resources";
+import { publicResources, relatedResources } from "./public-resources";
 
 it("publishes free resources and blog posts in the sitemap, llms.txt, and markdown", async () => {
   expect(new Set(publicResources.map((resource) => resource.slug)).size).toBe(10);
@@ -97,4 +97,13 @@ it("keeps the pull_request_target post title within the 60 characters Ahrefs fla
 
 it("links the dependency CVE scan from a blog post so it has more than one inbound link", () => {
   expect(publicPosts.some((post) => post.links.some((link) => link.href === "/resources/dependency-cve-scan"))).toBe(true);
+});
+
+it("links every free resource to three other existing resources", () => {
+  for (const resource of publicResources) {
+    const related = relatedResources(resource.slug);
+    expect(related).toHaveLength(3);
+    expect(related.map((item) => item.slug)).not.toContain(resource.slug);
+    expect(markdownDocument(`/resources/${resource.slug}`)).toContain(`/resources/${related[0].slug}.md`);
+  }
 });

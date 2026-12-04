@@ -302,6 +302,23 @@ export function publicResourcePath(resource: Pick<PublicResource, "slug">): stri
   return `/resources/${resource.slug}`;
 }
 
+const relatedSlugs: Record<string, readonly string[]> = {
+  "public-exposure-review": ["open-ingress-rule-review", "public-database-review", "wildcard-iam-review"],
+  "wildcard-iam-review": ["public-exposure-review", "container-privilege-review", "repeatable-review-notes"],
+  "container-privilege-review": ["public-exposure-review", "wildcard-iam-review", "single-replica-review"],
+  "dependency-cve-scan": ["repeatable-review-notes", "pre-deploy-reliability-review", "open-ingress-rule-review"],
+  "single-replica-review": ["pre-deploy-reliability-review", "ai-workload-cost-latency-review", "public-database-review"],
+  "public-database-review": ["open-ingress-rule-review", "public-exposure-review", "pre-deploy-reliability-review"],
+  "pre-deploy-reliability-review": ["single-replica-review", "repeatable-review-notes", "public-database-review"],
+  "repeatable-review-notes": ["pre-deploy-reliability-review", "dependency-cve-scan", "open-ingress-rule-review"],
+  "open-ingress-rule-review": ["public-exposure-review", "public-database-review", "repeatable-review-notes"],
+  "ai-workload-cost-latency-review": ["single-replica-review", "pre-deploy-reliability-review", "container-privilege-review"],
+};
+
+export function relatedResources(slug: string): PublicResource[] {
+  return (relatedSlugs[slug] ?? []).flatMap((related) => publicResourceBySlug(related) ?? []);
+}
+
 export function publicResourceBySlug(slug: string): PublicResource | undefined {
   return publicResources.find((resource) => resource.slug === slug);
 }
@@ -338,6 +355,10 @@ export function resourceMarkdown(slug: string): string | null {
     `## ${resource.promptTitle}`,
     "",
     resource.prompt,
+    "",
+    "## Related resources",
+    "",
+    ...relatedResources(resource.slug).map((related) => `- [${related.title}](https://skaleagents.com${publicResourcePath(related)}.md)`),
     "",
     `The HTML page is https://skaleagents.com${publicResourcePath(resource)}. Use Actions there to copy the prompt or open it in an assistant.`,
     "",
