@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { articleJsonLd, jsonLd } from "@/lib/json-ld";
 import { notFound } from "next/navigation";
-import { publicResourceBySlug, publicResourcePath, publicResources } from "@/lib/public-resources";
+import { publicResourceBySlug, publicResourcePath, publicResources, relatedResources } from "@/lib/public-resources";
 
 export function generateStaticParams() {
   return publicResources.map((resource) => ({ slug: resource.slug }));
@@ -60,6 +60,15 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
         />
       </div>
       <pre className="mt-3 whitespace-pre-wrap break-words rounded-[10px] border border-line bg-canvas-elevated p-4 font-mono text-sm leading-6">{resource.prompt}</pre>
+      <h2 className="mt-10 text-lg font-semibold">Related resources</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+        {relatedResources(resource.slug).map((related) => (
+          <li key={related.slug}>
+            <Link href={publicResourcePath(related)} className="font-semibold text-ink hover:underline">{related.title}</Link>
+            <span className="text-ink-muted">: {related.summary}</span>
+          </li>
+        ))}
+      </ul>
       <p className="mt-8 text-sm text-ink-muted">
         <Link href="/resources" className="font-semibold text-ink hover:underline">All free resources</Link>
         <span aria-hidden="true"> · </span>
