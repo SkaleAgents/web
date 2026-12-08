@@ -2,6 +2,7 @@ import { changePhrase, exactLineEdit } from "@/lib/review-edits";
 
 export type PublicCheck = {
   slug: string;
+  published: string;
   ruleId: string;
   area: "Security" | "Reliability" | "AI workloads" | "Scaling and cost";
   title: string;
@@ -16,6 +17,7 @@ export type PublicCheck = {
 export const publicChecks: PublicCheck[] = [
   {
     slug: "public-network-access",
+    published: "2026-10-01",
     ruleId: "iac.public-network-access",
     area: "Security",
     title: "Public network access",
@@ -30,6 +32,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "wildcard-iam-permissions",
+    published: "2026-10-01",
     ruleId: "iac.wildcard-iam-action",
     area: "Security",
     title: "Wildcard IAM permissions",
@@ -44,6 +47,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "elevated-container-privileges",
+    published: "2026-10-01",
     ruleId: "iac.elevated-container-privileges",
     area: "Security",
     title: "Elevated container privileges",
@@ -57,6 +61,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "container-image-scan",
+    published: "2026-10-01",
     ruleId: "iac.container-image-scan",
     area: "Security",
     title: "Container image scan",
@@ -69,6 +74,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "error-rate",
+    published: "2026-10-01",
     ruleId: "sre.elevated-error-rate",
     area: "Reliability",
     title: "Error rate",
@@ -81,6 +87,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "failed-scheduled-jobs",
+    published: "2026-10-01",
     ruleId: "sre.failed-crons",
     area: "Reliability",
     title: "Failed scheduled jobs",
@@ -93,6 +100,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "retry-and-timeout-patterns",
+    published: "2026-10-01",
     ruleId: "sre.retry-pattern",
     area: "Reliability",
     title: "Retry and timeout patterns",
@@ -105,6 +113,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "model-token-consumption",
+    published: "2026-10-01",
     ruleId: "mlops.high-token-consumption",
     area: "AI workloads",
     title: "Model token consumption",
@@ -117,6 +126,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "ai-api-latency",
+    published: "2026-10-01",
     ruleId: "mlops.high-api-latency",
     area: "AI workloads",
     title: "AI API latency",
@@ -129,6 +139,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "ai-compute-utilization",
+    published: "2026-10-01",
     ruleId: "mlops.high-compute-utilization",
     area: "AI workloads",
     title: "AI compute utilization",
@@ -141,6 +152,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "autoscaling-capacity",
+    published: "2026-10-01",
     ruleId: "scaling.autoscaling-ceiling",
     area: "Scaling and cost",
     title: "Autoscaling capacity",
@@ -153,6 +165,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "database-bottlenecks",
+    published: "2026-10-01",
     ruleId: "scaling.database-bottleneck",
     area: "Scaling and cost",
     title: "Database bottlenecks",
@@ -165,6 +178,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "public-database",
+    published: "2026-10-03",
     ruleId: "DB001",
     area: "Security",
     title: "Public database",
@@ -179,6 +193,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "docker-socket",
+    published: "2026-10-03",
     ruleId: "K8S003",
     area: "Security",
     title: "Docker socket",
@@ -192,6 +207,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "missing-memory-limit",
+    published: "2026-10-03",
     ruleId: "K8S008",
     area: "Reliability",
     title: "Missing memory limit",
@@ -204,6 +220,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "disabled-timeout",
+    published: "2026-10-03",
     ruleId: "APP012",
     area: "Reliability",
     title: "Disabled timeout",
@@ -216,6 +233,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "one-connection-pool",
+    published: "2026-10-03",
     ruleId: "APP013",
     area: "Reliability",
     title: "One-connection pool",
@@ -228,6 +246,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "container-runs-as-root",
+    published: "2026-10-03",
     ruleId: "DF001",
     area: "Security",
     title: "Container runs as root",
@@ -240,6 +259,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "remote-script-piped-to-a-shell",
+    published: "2026-10-03",
     ruleId: "DF003",
     area: "Security",
     title: "Remote script piped to a shell",
@@ -252,6 +272,7 @@ export const publicChecks: PublicCheck[] = [
   },
   {
     slug: "pull-request-target-checkout",
+    published: "2026-10-03",
     ruleId: "GH001",
     area: "Security",
     title: "Pull request target checkout of PR code",
@@ -271,6 +292,7 @@ jobs:
   },
   {
     slug: "action-pinned-to-main",
+    published: "2026-10-03",
     ruleId: "GH003",
     area: "Security",
     title: "Action pinned to @main",
@@ -283,6 +305,7 @@ jobs:
   },
   {
     slug: "secret-file-copied-into-an-image",
+    published: "2026-10-03",
     ruleId: "DF004",
     area: "Security",
     title: "Secret file copied into an image",
@@ -295,6 +318,7 @@ jobs:
   },
   {
     slug: "workflow-prints-a-secret",
+    published: "2026-10-03",
     ruleId: "GH004",
     area: "Security",
     title: "Workflow prints a secret",
@@ -307,6 +331,7 @@ jobs:
   },
   {
     slug: "workflow-permissions-are-broad",
+    published: "2026-10-03",
     ruleId: "GH002",
     area: "Security",
     title: "Workflow permissions are broad",
@@ -319,6 +344,7 @@ jobs:
   },
   {
     slug: "secret-assigned-in-an-image-variable",
+    published: "2026-10-03",
     ruleId: "DF005",
     area: "Security",
     title: "Secret assigned in an image variable",
@@ -331,6 +357,7 @@ jobs:
   },
   {
     slug: "secret-assigned-in-workflow-env",
+    published: "2026-10-03",
     ruleId: "GH005",
     area: "Security",
     title: "Secret assigned in workflow env",
@@ -344,6 +371,7 @@ jobs:
   },
   {
     slug: "helm-privileged-container",
+    published: "2026-10-03",
     ruleId: "HELM001",
     area: "Security",
     title: "Helm privileged container",
@@ -357,6 +385,7 @@ jobs:
   },
   {
     slug: "ansible-task-runs-as-root",
+    published: "2026-10-03",
     ruleId: "ANS001",
     area: "Security",
     title: "Ansible task runs as root",
@@ -372,6 +401,7 @@ jobs:
   },
   {
     slug: "storage-encryption-disabled",
+    published: "2026-10-05",
     ruleId: "DATA002",
     area: "Security",
     title: "Storage encryption disabled",
@@ -384,6 +414,7 @@ jobs:
   },
   {
     slug: "database-backups-disabled",
+    published: "2026-10-05",
     ruleId: "DB002",
     area: "Security",
     title: "Database backups disabled",
@@ -396,6 +427,7 @@ jobs:
   },
   {
     slug: "possible-aws-access-key",
+    published: "2026-10-05",
     ruleId: "SEC002",
     area: "Security",
     title: "Possible AWS access key",
@@ -408,6 +440,7 @@ jobs:
   },
   {
     slug: "private-key-material-in-source",
+    published: "2026-10-05",
     ruleId: "SEC003",
     area: "Security",
     title: "Private key material in source",
@@ -420,6 +453,7 @@ jobs:
   },
   {
     slug: "pipeline-prints-a-secret",
+    published: "2026-10-05",
     ruleId: "PIPE002",
     area: "Security",
     title: "Pipeline prints a secret",
@@ -432,6 +466,7 @@ jobs:
   },
   {
     slug: "unpinned-pipeline-image",
+    published: "2026-10-05",
     ruleId: "PIPE001",
     area: "Security",
     title: "Unpinned pipeline image",
@@ -444,6 +479,7 @@ jobs:
   },
   {
     slug: "secret-assigned-in-a-terraform-variable",
+    published: "2026-10-05",
     ruleId: "TF001",
     area: "Security",
     title: "Secret assigned in a Terraform variable",
@@ -456,6 +492,7 @@ jobs:
   },
   {
     slug: "public-input-on-a-terraform-module",
+    published: "2026-10-05",
     ruleId: "NET001",
     area: "Security",
     title: "Public input on a Terraform module",
@@ -471,6 +508,7 @@ jobs:
   },
   {
     slug: "secret-assigned-in-a-terraform-local",
+    published: "2026-10-05",
     ruleId: "TF002",
     area: "Security",
     title: "Secret assigned in a Terraform local",
@@ -485,6 +523,7 @@ jobs:
   },
   {
     slug: "secret-assigned-in-serverless-environment",
+    published: "2026-10-05",
     ruleId: "SLS001",
     area: "Security",
     title: "Secret assigned in serverless environment",
@@ -499,6 +538,7 @@ jobs:
   },
   {
     slug: "iam-policy-allows-every-action",
+    published: "2026-10-05",
     ruleId: "IAM001",
     area: "Security",
     title: "IAM policy allows every action",
@@ -514,6 +554,7 @@ jobs:
   },
   {
     slug: "referenced-value-is-public",
+    published: "2026-10-05",
     ruleId: "iac.referenced-public-value",
     area: "Security",
     title: "Referenced value is public",
@@ -533,6 +574,7 @@ resource "aws_security_group" "web" {
   },
   {
     slug: "referenced-secret",
+    published: "2026-10-05",
     ruleId: "iac.referenced-secret",
     area: "Security",
     title: "Referenced secret",
@@ -550,6 +592,7 @@ resource "aws_db_instance" "db" {
   },
   {
     slug: "iam-condition-allows-every-address",
+    published: "2026-10-05",
     ruleId: "iac.iam-open-source-address",
     area: "Security",
     title: "IAM condition allows every address",
@@ -564,6 +607,7 @@ resource "aws_db_instance" "db" {
   },
   {
     slug: "substituted-value-is-public",
+    published: "2026-10-05",
     ruleId: "iac.substituted-public-value",
     area: "Security",
     title: "Substituted value is public",
@@ -586,6 +630,7 @@ Resources:
   },
   {
     slug: "policy-allows-any-principal",
+    published: "2026-10-05",
     ruleId: "iac.policy-any-principal",
     area: "Security",
     title: "Policy allows any principal",
@@ -602,6 +647,7 @@ Resources:
   },
   {
     slug: "joined-value-is-public",
+    published: "2026-10-05",
     ruleId: "iac.joined-public-value",
     area: "Security",
     title: "Joined value is public",
@@ -624,6 +670,7 @@ resource "aws_security_group" "web" {
   },
   {
     slug: "mapped-value-is-public",
+    published: "2026-10-05",
     ruleId: "iac.mapped-public-value",
     area: "Security",
     title: "Mapped value is public",
@@ -646,6 +693,7 @@ Resources:
   },
   {
     slug: "package-script-pipes-a-download-to-a-shell",
+    published: "2026-10-05",
     ruleId: "iac.package-script-shell",
     area: "Security",
     title: "Package script pipes a download to a shell",
@@ -663,6 +711,7 @@ Resources:
   },
   {
     slug: "dependency-range-is-floating",
+    published: "2026-10-05",
     ruleId: "iac.package-floating-range",
     area: "Security",
     title: "Dependency range is floating",

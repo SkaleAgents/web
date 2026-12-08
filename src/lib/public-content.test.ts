@@ -3,6 +3,7 @@ import sitemap from "@/app/sitemap";
 import { llmsTxt, markdownDocument } from "./ai-corpus";
 import { blogIndexMarkdown, isPostPublished, postMarkdown, publicPosts, publishedPosts } from "./public-posts";
 import { publicResources, relatedResources } from "./public-resources";
+import { publicChecks } from "./public-checks";
 
 it("publishes free resources and blog posts in the sitemap, llms.txt, and markdown", async () => {
   expect(new Set(publicResources.map((resource) => resource.slug)).size).toBe(11);
@@ -105,5 +106,14 @@ it("links every free resource to three other existing resources", () => {
     expect(related).toHaveLength(3);
     expect(related.map((item) => item.slug)).not.toContain(resource.slug);
     expect(markdownDocument(`/resources/${resource.slug}`)).toContain(`/resources/${related[0].slug}.md`);
+  }
+});
+
+it("dates every free resource and check with the day it was first published", () => {
+  const dated = [...publicResources, ...publicChecks];
+  for (const item of dated) {
+    expect(item.published, item.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(Number.isNaN(Date.parse(item.published)), item.slug).toBe(false);
+    expect(Date.parse(item.published), item.slug).toBeLessThanOrEqual(Date.now());
   }
 });

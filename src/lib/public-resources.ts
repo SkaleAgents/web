@@ -1,5 +1,6 @@
 export type PublicResource = {
   slug: string;
+  published: string;
   title: string;
   summary: string;
   audience: string;
@@ -12,6 +13,7 @@ export type PublicResource = {
 export const publicResources: readonly PublicResource[] = [
   {
     slug: "public-exposure-review",
+    published: "2026-10-06",
     title: "Public exposure review",
     summary: "A checklist for Terraform, security groups, and buckets that are reachable from the internet.",
     audience: "You are about to merge a network or storage change and want a second pass before it ships.",
@@ -39,6 +41,7 @@ Skip style nits. Skip anything you cannot point at in the text.`,
   },
   {
     slug: "wildcard-iam-review",
+    published: "2026-10-06",
     title: "Wildcard IAM review",
     summary: "A checklist for IAM, resource policies, and roles that grant more than the job needs.",
     audience: "You are reading a policy change and want to see which statement is wider than the task.",
@@ -66,6 +69,7 @@ Do not invent account IDs or resource names.`,
   },
   {
     slug: "container-privilege-review",
+    published: "2026-10-06",
     title: "Container privilege review",
     summary: "A checklist for pods, Compose files, and Dockerfiles that run with more privilege than the process needs.",
     audience: "You are looking at a container spec before it lands on a shared cluster or a laptop that mounts the host.",
@@ -93,6 +97,7 @@ Skip formatting. Skip findings you cannot point at in the text.`,
   },
   {
     slug: "dependency-cve-scan",
+    published: "2026-11-04",
     title: "Dependency CVE scan",
     summary: "A checklist and prompt for finding known CVEs in the exact package versions your lockfiles pin.",
     audience: "You ship an app with npm, pnpm, yarn, Composer, pip, or Go dependencies and want to know which pinned versions have a published advisory.",
@@ -119,6 +124,7 @@ Skip medium and low findings unless I ask. Skip packages the tool did not check.
   },
   {
     slug: "single-replica-review",
+    published: "2026-12-03",
     title: "Single replica review",
     summary: "A checklist for finding the deploy settings that turn one failed replica into a full outage.",
     audience: "You are about to deploy a service and want to know what happens when the one replica serving traffic goes down.",
@@ -148,6 +154,7 @@ If the SkaleAgents MCP server is connected, call scan_iac on the files first. If
   },
   {
     slug: "public-database-review",
+    published: "2026-12-03",
     title: "Public database review",
     summary: "A checklist for finding every path that makes a database reachable from the internet in a deploy change.",
     audience: "You are about to push a Terraform or deploy change that touches a database, a security group, or a subnet.",
@@ -177,6 +184,7 @@ If the SkaleAgents MCP server is connected, call scan_iac on the changed files f
   },
   {
     slug: "pre-deploy-reliability-review",
+    published: "2026-12-03",
     title: "Pre-deploy reliability review",
     summary: "A checklist that asks one question before a deploy: if any single component fails, does the service keep serving traffic?",
     audience: "You are about to ship a service and want a short review of the config in the change, not a general architecture talk.",
@@ -210,6 +218,7 @@ If the SkaleAgents MCP server is connected, call scan_iac on the files and revie
   },
   {
     slug: "repeatable-review-notes",
+    published: "2026-12-03",
     title: "Repeatable review notes",
     summary: "A checklist for making infrastructure review notes the same on every run, so a recheck shows what is new, fixed, or unchanged.",
     audience: "Your assistant gives a different set of review notes for the same diff, and you cannot tell which ones to trust.",
@@ -236,6 +245,7 @@ If the SkaleAgents MCP server is connected, call scan_iac on the files and use i
   },
   {
     slug: "open-ingress-rule-review",
+    published: "2026-12-03",
     title: "Open ingress rule review",
     summary: "A checklist for catching a 0.0.0.0/0 ingress rule in a Terraform change before it merges.",
     audience: "An open ingress rule slipped through a deploy, and you want a check on the branch before the next merge.",
@@ -266,6 +276,7 @@ If the SkaleAgents MCP server is connected, call scan_iac on the changed files. 
   },
   {
     slug: "ai-workload-cost-latency-review",
+    published: "2026-12-03",
     title: "AI workload cost and latency review",
     summary: "A checklist for the infrastructure and request settings behind a jump in token spend or latency on an AI feature.",
     audience: "Token usage or p95 latency on an AI feature jumped after a release, and you want to find which setting changed.",
@@ -298,6 +309,7 @@ If the SkaleAgents MCP server is connected, call scan_iac with focus set to reli
   },
   {
     slug: "app-and-infra-review-checklist",
+    published: "2026-12-04",
     title: "App and infrastructure review checklist",
     summary: "One reusable checklist for the files a change touches in an app repository: infrastructure, CI, dependencies, and committed secrets.",
     audience: "Your chat reviews differ from run to run, and you want one checklist that covers the app repository and its infrastructure files.",

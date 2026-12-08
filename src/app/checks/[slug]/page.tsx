@@ -25,7 +25,7 @@ export default async function PublicCheckPage({ params }: { params: Promise<{ sl
   const check = publicCheckBySlug((await params).slug);
   if (!check) notFound();
   const proposedChange = publicCheckProposedChange(check);
-  const article = { ...articleJsonLd({ title: check.title, description: check.looksFor, path: publicCheckPath(check) }), about: check.area };
+  const article = { ...articleJsonLd({ title: check.title, description: check.looksFor, path: publicCheckPath(check), datePublished: check.published }), about: check.area };
 
   return <main className="max-w-3xl">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(article) }} />
