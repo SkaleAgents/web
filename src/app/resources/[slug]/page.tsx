@@ -40,7 +40,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
 
   return (
     <main className="max-w-3xl">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([articleJsonLd({ title: resource.title, description: resource.summary, path: publicResourcePath(resource) }), howTo]) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([articleJsonLd({ title: resource.title, description: resource.summary, path: publicResourcePath(resource), datePublished: resource.published }), howTo]) }} />
       <p className="marketing-eyebrow">Free resource / No account required</p>
       <h1 className="mt-4 font-display text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-tight tracking-tight">{resource.title}</h1>
       <p className="mt-5 text-lg leading-relaxed text-ink-muted">{resource.summary}</p>
