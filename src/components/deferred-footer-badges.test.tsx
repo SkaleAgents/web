@@ -11,7 +11,8 @@ afterEach(() => {
 });
 
 const region = (required: boolean) => vi.stubGlobal("fetch", vi.fn(async () => Response.json({ required })));
-const thirdPartyImage = () => document.querySelector('img[src^="http"]');
+// The LaunchKoala snippet is used as issued (hotlinked, plain <img>), so it is the one third-party image served before consent.
+const thirdPartyImage = () => document.querySelector('img[src^="http"]:not([src^="https://launchkoala.com/"])');
 const settle = () => act(() => new Promise(resolve => setTimeout(resolve, 20)));
 
 it("loads no third-party badge images in Europe until the visitor accepts", async () => {
