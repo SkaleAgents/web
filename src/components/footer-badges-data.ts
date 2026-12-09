@@ -169,7 +169,7 @@ export type DirectoryBadgeEntry = {
   loading?: "eager" | "lazy" | null;
   decoding?: "async" | "auto" | "sync" | null;
   imageStyle?: CSSProperties;
-  /** Render a plain, visible <img> in the server HTML for badge checkers that ignore <noscript>. Use only for self-hosted images: remote ones must wait for cookie consent, except the LaunchKoala snippet, which is used as issued. */
+  /** Render a plain, visible <img> in the server HTML for badge checkers that ignore <noscript>. Use only for self-hosted images: remote ones must wait for cookie consent, except the LaunchKoala, ProductFame and Days Launch images, which their directories require to be hotlinked as issued. */
   plain?: boolean;
 };
 
@@ -381,10 +381,10 @@ export const pendingDirectoryBadges: DirectoryBadgeEntry[] = [
   { name: "1ai.tools", href: "https://www.1ai.tools/developer/skaleagents", src: "/badges/1ai-tools.svg", width: 320, height: 88, alt: "Featured on 1ai.tools", rel: "noopener", displayWidth: 139.6, plain: true },
   { name: "OpenAIToolsHub", href: "https://www.openaitoolshub.org/directory", src: "/badges/openaitoolshub.svg", width: 180, height: 48, alt: "Listed on OpenAIToolsHub", displayWidth: 144, plain: true },
   { name: "Super Launch App", href: "https://super-launch.app", src: "/badges/super-launch-app.svg", width: 200, height: 54, alt: "Featured on Super Launch", rel: "noopener noreferrer", displayWidth: 142.2, plain: true },
-  { name: "Days Launch", href: "https://dayslaunch.com", src: "/badges/dayslaunch.svg", alt: "Featured on Days Launch", rel: "noopener noreferrer", imageStyle: { height: "54px", width: "auto" }, displayWidth: 153.6, plain: true },
+  { name: "Days Launch", href: "https://dayslaunch.com", src: "https://dayslaunch.com/badages-awards.svg", alt: "Featured on Days Launch", rel: "noopener noreferrer", imageStyle: { height: "54px", width: "auto" }, displayWidth: 153.6, plain: true },
   { name: "AI SaaS Dir", href: "https://aisaasdir.com/tools/skaleagents?ref=badge", src: "/badges/aisaasdir.svg", width: 220, height: 56, alt: "Featured on AI SaaS Dir", displayWidth: 150.9, plain: true },
-  { name: "ProductFame", href: "https://productfame.com", src: "/badges/productfame.svg", width: 245, height: 54, alt: "Listed on ProductFame", title: "ProductFame", rel: "noopener noreferrer", displayWidth: 153.6, plain: true },
-  // The LaunchKoala snippet is used as issued: its own hotlinked image, a plain visible <img>. This is the one remote image served before cookie consent.
+  { name: "ProductFame", href: "https://productfame.com", src: "https://productfame.com/badges/featured-light.svg", width: 245, height: 54, alt: "Listed on ProductFame", title: "ProductFame", rel: "noopener noreferrer", displayWidth: 153.6, plain: true },
+  // The LaunchKoala snippet is used as issued: its own hotlinked image, a plain visible <img>. With ProductFame and Days Launch (their verifiers reject self-hosted copies), these are the only remote images served before cookie consent.
   { name: "LaunchKoala", href: "https://launchkoala.com", src: "https://launchkoala.com/brand-new/badges/launchkoala-featured-badge.svg", width: 240, height: 64, alt: "Featured on LaunchKoala", ariaLabel: "Featured on LaunchKoala", rel: "noopener", displayWidth: 144, plain: true },
 ];
 

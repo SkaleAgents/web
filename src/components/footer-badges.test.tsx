@@ -119,6 +119,10 @@ const oct17Hosts = [
 
 const oct19Images = ["launchboard.dev", "justsimple.tools", "freeai.run", "thetoolpicker.com", "aicavo.com", "getlaunchpod.com", "launchpadly.co", "vibetoyou.com", "smoltop.com", "aifinderplus.com", "aitrovex.com", "launch-list.org", "newtools.site"];
 const launchKoalaSrc = "https://launchkoala.com/brand-new/badges/launchkoala-featured-badge.svg";
+const productFameSrc = "https://productfame.com/badges/featured-light.svg";
+const daysLaunchSrc = "https://dayslaunch.com/badages-awards.svg";
+// Directory images that must be hotlinked as issued and so are served plain, before consent.
+const hotlinkedPlainSrcs = [launchKoalaSrc, productFameSrc, daysLaunchSrc];
 const oct19Links = ["aihuntbase.com", "mozolist.com", "toolsnap.ai", "aiforthat.co"];
 
 describe("FooterBadges 2026-10-19", () => {
@@ -133,9 +137,9 @@ describe("FooterBadges 2026-10-19", () => {
     for (const host of oct19Links) expect(link(host), host).toHaveLength(1);
     expect(link("adsly.io")[0].querySelector("img")?.getAttribute("src")).toBe("https://adsly.io/badges/adsly-badge-dark.svg");
     // Browsers with JS must not fetch these; they stall the first client navigation.
-    // Own-origin images (Postmake and the self-hosted audit badges) may be plain; every third-party image must stay in noscript, except the LaunchKoala snippet used as issued.
+    // Own-origin images (Postmake and the self-hosted audit badges) may be plain; every third-party image must stay in noscript, except the LaunchKoala, ProductFame and Days Launch images used as issued.
     for (const image of page.querySelectorAll('img[src^="http"]')) {
-      if (image.getAttribute("src") === launchKoalaSrc) continue;
+      if (hotlinkedPlainSrcs.includes(image.getAttribute("src")!)) continue;
       expect(image.closest("noscript"), image.getAttribute("src")!).not.toBeNull();
     }
   });
@@ -452,10 +456,10 @@ describe("FooterBadges 2026-12-09 audit", () => {
     ["https://www.1ai.tools/developer/skaleagents", "/badges/1ai-tools.svg", "Featured on 1ai.tools"],
     ["https://www.openaitoolshub.org/directory", "/badges/openaitoolshub.svg", "Listed on OpenAIToolsHub"],
     ["https://super-launch.app", "/badges/super-launch-app.svg", "Featured on Super Launch"],
-    ["https://dayslaunch.com", "/badges/dayslaunch.svg", "Featured on Days Launch"],
+    ["https://dayslaunch.com", daysLaunchSrc, "Featured on Days Launch"],
     ["https://aisaasdir.com/tools/skaleagents?ref=badge", "/badges/aisaasdir.svg", "Featured on AI SaaS Dir"],
     ["https://launchbuff.com/products/skaleagents-tsa22n", "/badges/launchbuff.svg", "Featured on LaunchBuff"],
-    ["https://productfame.com", "/badges/productfame.svg", "Listed on ProductFame"],
+    ["https://productfame.com", productFameSrc, "Listed on ProductFame"],
   ] as const;
   const html = () => new DOMParser().parseFromString(renderToStaticMarkup(<FooterBadgesFallback />), "text/html");
 
@@ -480,7 +484,7 @@ describe("FooterBadges 2026-12-09 audit", () => {
   });
 
   it("serves the self-hosted badge files", () => {
-    for (const [, src] of added) expect(existsSync(`public${src}`), src).toBe(true);
+    for (const [, src] of added) if (src.startsWith("/")) expect(existsSync(`public${src}`), src).toBe(true);
   });
 
   it("drops the old AI Webcatalog link", () => {
