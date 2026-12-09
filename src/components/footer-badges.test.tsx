@@ -89,8 +89,8 @@ const requestedLinks = [
 
 const oct12Hosts = [
   "devtool.io", "wallof.tools", "backlinkhubs.com", "launchandloop.com", "mossai.org", "launchsoar.com", "zplatform.ai", "spacerrapps.com",
-  "topaitoolsreview.com", "marketingdb.live", "theaitoolsdir.com", "directorycritic.info", "ai-findr.com", "publishyoursaas.com", "tap4ai.org",
-  "popwebtools.com", "spotstartups.com", "toollisted.com", "toolsify.ai", "thesaasdir.com", "launchvoid.com", "toolsclaw.com", "dofollow.tools",
+  "topaitoolsreview.com", "marketingdb.live", "directorycritic.info", "ai-findr.com", "publishyoursaas.com", "tap4ai.org",
+  "popwebtools.com", "spotstartups.com", "toollisted.com", "toolsify.ai", "launchvoid.com", "toolsclaw.com", "dofollow.tools",
   "launchnest.io", "launchpadly.co", "ainewtool.site", "saasgrow.ai", "saasaur.com", "leanvibe.io", "stackledge.com", "appstackbuilder.com",
   "indexof.ai", "alphashot.com", "prolaunch.net", "curlship.com",
 ];
@@ -100,20 +100,20 @@ const oct13Hosts = [
   "saastool.site", "shareyourstartup.com", "useneedle.net", "agentwork.tools", "ai-directory.com", "aiboom.tools", "aifinderplus.com", "aitrovex.com",
   "aiwizard.ai", "backlink2web.com", "dynamite-ai.com", "freeai.run", "intelligenttools.co", "justsimple.tools",
   "launchit.fast", "letslaunch.today", "meoai.net", "microsaasexamples.com", "oranyx.ai", "productdirs.com", "saascubes.com", "sellwithboost.com",
-  "stork.ai", "submitforbacklinks.com", "submitstartup.io", "submityouraitool.com", "thankjohn.com", "thedevtoolsdir.com", "toolbit.ai", "toolsapp.cc",
+  "stork.ai", "submitforbacklinks.com", "submitstartup.io", "submityouraitool.com", "thankjohn.com", "toolbit.ai", "toolsapp.cc",
   "toplistly.com", "tulimoa.com", "ufind.best", "youraihunt.com",
   "yourhack.ai", "roozna.com", "superlaunchlist.com",
 ];
 
 const oct15Hosts = [
-  "saaslineup.com", "domainrank.app", "noonlaunch.com", "lemonlaunch.dev", "indiestore.co", "launchai.tools", "alltoolsdirectory.com",
+  "domainrank.app", "noonlaunch.com", "lemonlaunch.dev", "indiestore.co", "launchai.tools", "alltoolsdirectory.com",
   "tooluck.org", "aitoolslist.tools", "in-sla.org", "newwebdirectory.com", "nextlaunch.io", "launchbuck.com", "debutpin.com", "launchfinds.com",
   "startupfinds.com", "startupscrolls.com", "whatai.cc", "deepdhai.com", "navdh.com", "steeldirectory.net", "finetools.ai", "ontoplist.com",
-  "themicrosaasdir.com", "aitrustlist.com", "bestsky.tools", "outdr.lol", "seektool.ai", "adsly.io", "boostdomainrating.com",
+  "aitrustlist.com", "bestsky.tools", "outdr.lol", "seektool.ai", "adsly.io", "boostdomainrating.com",
 ];
 
 const oct17Hosts = [
-  "directory.getseoo.com", "indielineup.com", "launchelion.com", "saasearch.io", "swipetolaunch.com", "toolquix.com",
+  "directory.getseoo.com", "launchelion.com", "saasearch.io", "swipetolaunch.com", "toolquix.com",
   "bestaitool.app", "wtai.cc", "thetoolpicker.com",
 ];
 
@@ -179,7 +179,7 @@ describe("FooterBadges", () => {
     const primary = container.querySelector('.footer-badge-group:not([aria-hidden="true"])')!;
     const srcs = Array.from(primary.querySelectorAll("img")).map((img) => img.getAttribute("src"));
 
-    for (const src of ["https://saaslineup.com/badge/skaleagents.svg", "https://adsly.io/badges/adsly-badge-dark.svg", "https://www.outdr.lol/badge/skaleagents.com.svg?theme=light", "https://launchai.tools/brand/launchai-rocket-mark-web.png"]) {
+    for (const src of ["https://adsly.io/badges/adsly-badge-dark.svg", "https://www.outdr.lol/badge/skaleagents.com.svg?theme=light", "https://launchai.tools/brand/launchai-rocket-mark-web.png"]) {
       expect(srcs.filter((s) => s === src), src).toHaveLength(1);
     }
     expect(primary.querySelector('a[data-launchai-badge="featured"]')).toHaveTextContent(/Featured on\s*LaunchAI/);
@@ -338,11 +338,11 @@ describe("FooterBadges", () => {
 describe("FooterBadges 2026-10-20 audit", () => {
   const added = [
     "aisuperhub.io", "aitoolist.com", "aitoolsprime.com", "aiwebsite.run", "bestekitools.com", "comparateur-ia.com", "huntstartup.com",
-    "launchfederation.com", "legit.show", "megalaun.ch", "outclimbed.com", "scrappystartups.com", "superlaun.ch", "thedevtoolsindex.com", "websitelaunches.com",
+    "launchfederation.com", "legit.show", "megalaun.ch", "outclimbed.com", "scrappystartups.com", "superlaun.ch", "websitelaunches.com",
   ];
   const removed = ["allstartups.info", "bestofweb.site"];
 
-  it("links the 15 added directories once and drops the 2 dead ones", () => {
+  it("links the 14 added directories once and drops the 2 dead ones", () => {
     const page = new DOMParser().parseFromString(renderToStaticMarkup(<FooterBadges />), "text/html");
     const hosts = Array.from(page.querySelectorAll("a[href]")).map((link) => new URL(link.getAttribute("href")!).hostname.replace(/^www\./, ""));
 
@@ -404,19 +404,12 @@ describe("FooterBadges 2026-10-21 audit", () => {
 
 const nov10 = [
   ["https://peeklaunch.com/products/skaleagents?ref=badge", "https://peeklaunch.com/api/badge/skaleagents", "Featured on PeekLaunch"],
-  ["https://theaitoolsdir.com/product/skaleagents?ref=badge", "https://theaitoolsdir.com/badge/skaleagents.svg", "Featured on TheAIToolsDir"],
-  ["https://themicrosaasdir.com/product/skaleagents?ref=badge", "https://themicrosaasdir.com/badge/skaleagents.svg", "Featured on TheMicroSaaSDir"],
-  ["https://thesaasdir.com/product/skaleagents?ref=badge", "https://thesaasdir.com/badge/skaleagents.svg", "Featured on TheSaaSDir"],
-  ["https://saasdirectorylist.com/launch/skaleagents", "https://saasdirectorylist.com/badge/skaleagents.svg?kind=listed&shape=standard&mode=light&size=m&v=2", "Listed on SaaS Directory List"],
-  ["https://saasdirectorypro.com/launch/skaleagents", "https://saasdirectorypro.com/badge/skaleagents.svg?kind=listed&shape=standard&mode=light&size=m&v=2", "Listed on SaaS Directory Pro"],
   ["https://easydofollow.dev/dev-tools/skaleagents", "https://easydofollow.dev/badge/easydofollow-badge-light.svg", "Featured on EasyDoFollow"],
   ["https://findly.tools/skaleagents?utm_source=skaleagents", "https://findly.tools/badges/findly-tools-badge-light.svg", "Featured on Findly.tools"],
   ["https://indiehustles.com", "https://indiehustles.com/badge/featured.svg", "Featured on IndieHustles"],
-  ["https://indielineup.com/product/skaleagents?ref=badge", "https://indielineup.com/badge/skaleagents.svg", "Featured on IndieLineup"],
   ["https://www.launchandloop.com/product/skaleagents", "https://www.launchandloop.com/api/badge/skaleagents?theme=dark", "SkaleAgents on Launch & Loop"],
   ["https://launchbuck.com/p/skaleagents", "https://launchbuck.com/badges/card-light.png", "SkaleAgents, Featured on LaunchBuck"],
   ["https://nicklaunches.com/products/skaleagents/?utm_source=skaleagents.com&utm_medium=badge&utm_campaign=featured", "https://nicklaunches.com/badges/featured.svg", "Featured on Nick Launches"],
-  ["https://saaslineup.com/product/skaleagents?ref=badge", "https://saaslineup.com/badge/skaleagents.svg", "Featured on SaaSLineup"],
   ["https://sidehunt.io/project/skaleagents", "https://sidehunt.io/badges/sidehunt-badge-light.svg", "Featured on Sidehunt"],
   ["https://starterbest.com", "https://starterbest.com/badages-awards.svg", "Featured on Starter Best"],
   ["https://swipetolaunch.com/p/skaleagents?ref=badge", "https://swipetolaunch.com/api/badge/skaleagents", "Featured on SwipeToLaunch"],
@@ -445,7 +438,7 @@ describe("FooterBadges 2026-11-10", () => {
 
   it("no longer links the replaced root-level hrefs", () => {
     const hrefs = Array.from(new DOMParser().parseFromString(renderToStaticMarkup(<FooterBadgesFallback />), "text/html").querySelectorAll("a[href]")).map((a) => a.getAttribute("href"));
-    for (const old of ["https://thesaasdir.com/", "https://sidehunt.io/", "https://wallof.tools/", "https://launchbuck.com/", "https://theaitoolsdir.com/"]) expect(hrefs, old).not.toContain(old);
+    for (const old of ["https://sidehunt.io/", "https://wallof.tools/", "https://launchbuck.com/"]) expect(hrefs, old).not.toContain(old);
   });
 });
 
@@ -455,22 +448,34 @@ describe("FooterBadges 2026-12-09 audit", () => {
     ["https://www.aitrove.ai", "/badges/aitrove.svg", "Featured on AITrove"],
     ["https://www.1ai.tools/developer/skaleagents", "/badges/1ai-tools.svg", "Featured on 1ai.tools"],
     ["https://www.openaitoolshub.org/directory", "/badges/openaitoolshub.svg", "Listed on OpenAIToolsHub"],
-    ["https://super-launch.app", "/badges/super-launch-app.svg", "Featured on Super Launch"],
     ["https://dayslaunch.com", daysLaunchSrc, "Featured on Days Launch"],
     ["https://aisaasdir.com/tools/skaleagents?ref=badge", "/badges/aisaasdir.svg", "Featured on AI SaaS Dir"],
     ["https://launchbuff.com/products/skaleagents-tsa22n", "/badges/launchbuff.svg", "Featured on LaunchBuff"],
     ["https://productfame.com", productFameSrc, "Listed on ProductFame"],
   ] as const;
+  const nofollowHrefs = new Set(["https://www.1ai.tools/developer/skaleagents", "https://aisaasdir.com/tools/skaleagents?ref=badge"]);
   const html = () => new DOMParser().parseFromString(renderToStaticMarkup(<FooterBadgesFallback />), "text/html");
 
-  it("serves each added badge once in the initial HTML with its exact image and no nofollow", () => {
+  it("serves each added badge once in the initial HTML with its exact image and nofollow only on 1ai.tools and AI SaaS Dir", () => {
     const links = Array.from(html().querySelectorAll("a[href]"));
     for (const [href, src, alt] of added) {
       const matches = links.filter((link) => link.getAttribute("href") === href);
       expect(matches, href).toHaveLength(1);
       expect(matches[0].innerHTML.replaceAll("&amp;", "&"), href).toContain(`src="${src}"`);
       expect(matches[0].innerHTML, href).toContain(`alt="${alt}"`);
-      expect(matches[0].getAttribute("rel") ?? "", href).not.toContain("nofollow");
+      const rel = matches[0].getAttribute("rel") ?? "";
+      if (nofollowHrefs.has(href)) expect(rel, href).toBe("nofollow noopener");
+      else expect(rel, href).not.toContain("nofollow");
+    }
+  });
+
+  it("links none of the removed paid-directory domains, in the fallback or the client footer", () => {
+    const removedHosts = [
+      "thesaasdir.com", "indielineup.com", "thedevtoolsindex.com", "theaitoolsdir.com", "themicrosaasdir.com", "thedevtoolslist.com",
+      "saaslineup.com", "thedevtoolsdir.com", "featuredlane.com", "saasdirectorylist.com", "saasdirectorypro.com", "super-launch.app",
+    ];
+    for (const markup of [renderToStaticMarkup(<FooterBadgesFallback />), renderToStaticMarkup(<FooterBadges />)]) {
+      for (const host of removedHosts) expect(markup, host).not.toContain(host);
     }
   });
 
