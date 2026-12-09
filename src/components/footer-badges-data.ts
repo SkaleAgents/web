@@ -25,7 +25,7 @@ export const directoryBadges = [
   ["Verified Tools", "https://www.verifiedtools.info/tools/skaleagents", "https://www.verifiedtools.info/badge.svg", 200, 54],
   ["SaaSFame", "https://saasfame.com/item/skaleagents", "https://saasfame.com/badge-light.svg", 170, 54],
   ["Vantaige", "https://vantaige.io/ai-tool/skaleagents?utm_source=badge&utm_medium=embed", "https://img.shields.io/badge/Featured%20on-Vantaige-2563eb?style=for-the-badge", 200, 56],
-  ["ProductFame", "https://productfame.com/products/skaleagents", "https://productfame.com/badges/featured-light.svg", 195, 54],
+  ["ProductFame", "https://productfame.com", "https://productfame.com/badges/featured-light.svg", 245, 54],
   ["ToolPilot", "https://www.toolpilot.ai", "https://www.toolpilot.ai/cdn/shop/files/f-b.png?v=1695882701", 454, 100],
   ["Wired Business", "https://wired.business/skaleagents", "https://wired.business/badge0-white.svg", 200, 54],
   ["Aura++", "https://auraplusplus.com/projects/skaleagents", "https://auraplusplus.com/images/badges/featured-on-light.svg", 150, 44],
@@ -169,6 +169,8 @@ export type DirectoryBadgeEntry = {
   loading?: "eager" | "lazy" | null;
   decoding?: "async" | "auto" | "sync" | null;
   imageStyle?: CSSProperties;
+  /** Render a plain, visible <img> in the server HTML for badge checkers that ignore <noscript>. Use only for self-hosted images: remote ones must wait for cookie consent. */
+  plain?: boolean;
 };
 
 export const pendingDirectoryBadges: DirectoryBadgeEntry[] = [
@@ -186,7 +188,7 @@ export const pendingDirectoryBadges: DirectoryBadgeEntry[] = [
   { name: "CodeHype", href: "https://codehype.ai/product/skaleagents?utm_source=codehype_badge", src: "https://codehype.ai/badges/skaleagents.svg?variant=find-us&v=20", width: 180, height: 65, alt: "Featured on CodeHype", rel: "noopener noreferrer", displayWidth: 118, loading: "lazy", decoding: "async", imageStyle: { display: "inline-block", border: 0, width: "100%", maxWidth: 180, height: "auto", maxHeight: 65 } },
   { name: "Turbo0", href: "https://turbo0.com/item/skaleagents", src: "https://img.turbo0.com/badge-listed-light.svg", alt: "Listed on Turbo0", rel: "noopener noreferrer", displayWidth: 153.6 },
   { name: "SumoDir", href: "https://sumodir.com/item/skaleagents-skaleagentscom", src: "https://sumodir.com/badge.png", width: 200, height: 54, alt: "Featured on SumoDir", rel: "noopener noreferrer", displayWidth: 142.2 },
-  { name: "Postmake", href: "https://postmake.io", src: "https://postmake.io/postmake_badge_light.png", width: 240, alt: "Featured on the Postmake directory", rel: "noopener noreferrer", displayWidth: 153.6 },
+  { name: "Postmake", href: "https://postmake.io", src: "/badges/postmake_badge_light.png", width: 240, alt: "Featured on the Postmake directory", rel: "noopener noreferrer", displayWidth: 153.6, plain: true },
   { name: "AInexfinder", href: "https://ainexfinder.com", src: "https://ainexfinder.com/brand/ainexfinder-logo-white.png", alt: "AInexfinder AI Tools Directory", title: "Featured on AInexfinder", rel: "noopener", displayWidth: 240, variant: "ainexfinder" },
   { name: "Bowora", href: "https://bowora.com/skaleagents.com", src: null, displayWidth: 170, variant: "bowora" },
   { name: "NavFolders", href: "https://navfolders.com/", src: "https://navfolders.com/badge/nav_dark.svg", width: 200, height: 54, alt: "Featured on NavFolders", rel: "noopener noreferrer", displayWidth: 142.2 },
@@ -245,13 +247,11 @@ export const pendingDirectoryBadges: DirectoryBadgeEntry[] = [
   { name: "LemonLaunch", href: "https://lemonlaunch.dev/", src: "https://lemonlaunch.dev/badge/lemonlaunch-badge-light.svg", width: 188, height: 56, alt: "Featured on LemonLaunch", rel: "noopener", displayWidth: 128.9 },
   { name: "IndieStore", href: "https://indiestore.co/product/skaleagents", src: "https://indiestore.co/api/badge/skaleagents?theme=light", width: 220, height: 54, alt: "Featured on IndieStore", rel: "noopener", displayWidth: 153.6 },
   { name: "LaunchAI", href: "https://launchai.tools", src: null, ariaLabel: "Featured on LaunchAI", rel: "noopener", displayWidth: 150, variant: "launchai" },
-  { name: "Bunny Directory", href: "https://bunny.directory/product/skaleagents", src: "https://bunny.directory/product/skaleagents/badge.svg?theme=light", width: 200, height: 50, alt: "SkaleAgents badge", loading: "lazy", displayWidth: 153.6 },
   { name: "AllToolsDirectory", href: "https://www.alltoolsdirectory.com/tools/skaleagents-aa7f1e", src: "https://www.alltoolsdirectory.com/badges/featured-on.svg", width: 160, alt: "Featured on AllToolsDirectory", rel: "noopener", displayWidth: 153.6 },
   { name: "AiToolsList.Tools", href: "https://aitoolslist.tools", src: "https://aitoolslist.tools/badges/aitoolslist-listed-light.svg", width: 220, height: 58, alt: "Listed on AiToolsList.Tools", rel: "dofollow", displayWidth: 145.6 },
   { name: "Next Launch", href: "https://nextlaunch.io/projects/skaleagents", src: "https://nextlaunch.io/images/badges/nextlaunch-badge-light.svg", alt: "Featured on Next Launch", title: "Featured on Next Launch", displayWidth: 153.6, imageStyle: { width: "175px", height: "auto" } },
   { name: "DebutPin", href: "https://debutpin.com", src: "https://debutpin.com/brand/badge.svg", width: 272, height: 56, alt: "SkaleAgents on DebutPin", displayWidth: 153.6 },
   { name: "OnToplist", href: "https://www.ontoplist.com/web-development-companies/", src: "https://www.ontoplist.com/images/ontoplist31.png?id=6ad04e15c0c3c", alt: "Top Web Development Companies in the US - OnToplist.com", displayWidth: 153.6, imageStyle: { border: 0 } },
-  { name: "Smartees", href: "https://smartees.tech/t/skaleagents", src: "https://smartees.tech/badge/smartees-listed-dark.svg", width: 184, height: 44, alt: "Featured on Smartees", rel: "noopener", loading: "lazy", displayWidth: 153.6 },
   { name: "AITrustList", href: "https://aitrustlist.com", src: "https://aitrustlist.com/badge-light.svg", alt: "Featured on AITrustList", rel: "noopener noreferrer", displayWidth: 153.6, imageStyle: { height: "54px", width: "auto" } },
   { name: "BestskyTools", href: "https://bestsky.tools?utm_source=badge", src: "https://assets.bestsky.tools/badges/featured-light.svg", width: 150, alt: "Featured on BestskyTools", displayWidth: 150 },
   { name: "outdr.lol", href: "https://www.outdr.lol/card/skaleagents.com", src: "https://www.outdr.lol/badge/skaleagents.com.svg?theme=light", width: 168, height: 40, alt: "Domain Rating 14 on outdr.lol", rel: "noopener", displayWidth: 153.6 },
@@ -293,7 +293,6 @@ export const pendingDirectoryBadges: DirectoryBadgeEntry[] = [
   { name: "vibetoyou.com", href: "https://vibetoyou.com", src: "https://vibetoyou.com/images/badge-light.svg", width: 186, height: 56, alt: "Listed on VibeToYou", rel: "noopener", displayWidth: 127.5 },
   { name: "aifinderplus.com", href: "https://aifinderplus.com/item/skaleagents", src: "https://aifinderplus.com/badge.svg", width: 150, height: 54, alt: "Featured on AIFinderPlus", rel: "noopener noreferrer", displayWidth: 106.7 },
   { name: "AITroveX", href: "https://aitrovex.com/", src: "https://aitrovex.com/badge-listed-light.svg", alt: "Listed on AITroveX", rel: "noopener noreferrer", displayWidth: 153.6 },
-  { name: "DirectoryHunt", href: "https://directoryhunt.org", src: "https://directoryhunt.org/assets/Badges/featured.svg", width: 225, height: 61, alt: "Featured on DirectoryHunt.org", rel: "noopener noreferrer", displayWidth: 141.6 },
   { name: "Launch List", href: "https://www.launch-list.org/product/skaleagents", src: "https://launch-list.org/badges/svg/launch_list_badge_live.svg", alt: "Launch List Badge", rel: "noopener noreferrer", displayWidth: 153.6 },
   { name: "NewTools", href: "https://newtools.site", src: "https://newtools.site/badges/newtool-light.png", width: 220, height: 54, alt: "Featured on NewTools.site", rel: "noopener noreferrer", displayWidth: 153.6 },
   { name: "AITOOLIST", href: "https://www.aitoolist.com/", src: "https://www.aitoolist.com/badge.svg", width: 114, height: 44, alt: "Listed on AITOOLIST", displayWidth: 99.5 },
@@ -355,7 +354,7 @@ export const pendingDirectoryBadges: DirectoryBadgeEntry[] = [
   { name: "Same Product", href: "https://sameproduct.com", src: "https://sameproduct.com/badages-awards.svg", height: 54, alt: "Featured", rel: "noopener noreferrer", displayWidth: 153.6 },
   { name: "ShipNLaunch", href: "https://www.shipnlaunch.com/", src: "https://www.shipnlaunch.com/badges/featured-light.svg", width: 240, height: 56, alt: "Featured on ShipNLaunch", rel: "noopener noreferrer", displayWidth: 153.6 },
   { name: "StartupOG", href: "https://startupog.com", src: "https://startupog.com/startupog-badge-wide.webp", width: 250, height: 54, alt: "Featured on StartupOG", rel: "noopener", displayWidth: 153.6 },
-  { name: "LaunchBuff", href: "https://launchbuff.com/products/skaleagents", src: "https://launchbuff.com/badge-featured-light.svg", width: 256, height: 80, alt: "Featured on LaunchBuff", title: "Featured on LaunchBuff", rel: "noopener noreferrer", displayWidth: 122.9 },
+  { name: "LaunchBuff", href: "https://launchbuff.com/products/skaleagents-tsa22n", src: "https://launchbuff.com/badge-featured-light.svg", width: 256, height: 80, alt: "Featured on LaunchBuff", title: "Featured on LaunchBuff", rel: "noopener noreferrer", displayWidth: 122.9 },
   { name: "PeekLaunch", href: "https://peeklaunch.com/products/skaleagents?ref=badge", src: "https://peeklaunch.com/api/badge/skaleagents", width: 220, height: 48, alt: "Featured on PeekLaunch", rel: "noopener", loading: "lazy", displayWidth: 153.6 },
   { name: "TheAIToolsDir", href: "https://theaitoolsdir.com/product/skaleagents?ref=badge", src: "https://theaitoolsdir.com/badge/skaleagents.svg", width: 182, height: 46, alt: "Featured on TheAIToolsDir", rel: "dofollow", displayWidth: 151.9 },
   { name: "TheMicroSaaSDir", href: "https://themicrosaasdir.com/product/skaleagents?ref=badge", src: "https://themicrosaasdir.com/badge/skaleagents.svg", width: 182, height: 46, alt: "Featured on TheMicroSaaSDir", rel: "dofollow", displayWidth: 151.9 },
@@ -378,6 +377,13 @@ export const pendingDirectoryBadges: DirectoryBadgeEntry[] = [
   { name: "Wall of Tools", href: "https://wallof.tools/dev-tools/skaleagents", src: "https://wallof.tools/badge/toolwall-badge-light.svg", width: 188, height: 56, alt: "Featured on Wall of Tools", rel: "noopener", displayWidth: 128.9 },
   { name: "ScrappyStartups", href: "https://scrappystartups.com/startup/skaleagents", src: "https://scrappystartups.com/badge.svg?theme=blue", height: 56, alt: "Find us on Scrappy Startups", rel: "noopener", displayWidth: 153.6 },
   { name: "Votekicker", href: "https://votekicker.com/skaleagents?utm_source=votekicker&utm_medium=badge&utm_campaign=skaleagents", src: "https://api.votekicker.com/api/projects/skaleagents/badge.svg?size=xs", width: 180, height: 36, alt: "Featured on Votekicker", rel: "noopener noreferrer", loading: "lazy", displayWidth: 153.6 },
+  { name: "ShipOrSleep", href: "https://shiporsleep.com/", src: "https://shiporsleep.com/badges/listed-on-shiporsleep.svg", width: 190, height: 56, alt: "Listed on ShipOrSleep", rel: "noopener", displayWidth: 130.3 },
+  { name: "AITrove", href: "https://www.aitrove.ai", src: "https://www.aitrove.ai/images/aitrove-badge.svg", width: 236, height: 54, alt: "Featured on AITrove", rel: "noopener", displayWidth: 153.6 },
+  { name: "1ai.tools", href: "https://www.1ai.tools/developer/skaleagents", src: "https://www.1ai.tools/badges/light", width: 320, height: 88, alt: "Featured on 1ai.tools", rel: "noopener", displayWidth: 139.6 },
+  { name: "OpenAIToolsHub", href: "https://www.openaitoolshub.org/directory", src: "https://www.openaitoolshub.org/badges/oath-badge.svg", width: 180, height: 48, alt: "Listed on OpenAIToolsHub", displayWidth: 144 },
+  { name: "Super Launch App", href: "https://super-launch.app", src: "https://super-launch.app/badge/badge_dark.svg", width: 200, height: 54, alt: "Featured on Super Launch", rel: "noopener noreferrer", displayWidth: 142.2 },
+  { name: "Days Launch", href: "https://dayslaunch.com", src: "https://dayslaunch.com/badages-awards.svg", alt: "Featured on Days Launch", rel: "noopener noreferrer", imageStyle: { height: "54px", width: "auto" }, displayWidth: 153.6 },
+  { name: "AI SaaS Dir", href: "https://aisaasdir.com/tools/skaleagents?ref=badge", src: "https://aisaasdir.com/badge.svg", width: 220, height: 56, alt: "Featured on AI SaaS Dir", displayWidth: 150.9 },
 ];
 
 export const directoryBadgeEntries: DirectoryBadgeEntry[] = [

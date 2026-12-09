@@ -11,26 +11,27 @@ afterEach(() => {
 });
 
 const region = (required: boolean) => vi.stubGlobal("fetch", vi.fn(async () => Response.json({ required })));
+const thirdPartyImage = () => document.querySelector('img[src^="http"]');
 const settle = () => act(() => new Promise(resolve => setTimeout(resolve, 20)));
 
 it("loads no third-party badge images in Europe until the visitor accepts", async () => {
   region(true);
   render(<DeferredFooterBadges fallback={<FooterBadgesFallback />} />);
   await settle();
-  expect(document.querySelector("img")).toBeNull();
+  expect(thirdPartyImage()).toBeNull();
   act(() => saveCookieChoice("accepted"));
-  await waitFor(() => expect(document.querySelector("img")).not.toBeNull());
+  await waitFor(() => expect(thirdPartyImage()).not.toBeNull());
 });
 
 it("loads the badges where consent is not required", async () => {
   region(false);
   render(<DeferredFooterBadges fallback={<FooterBadgesFallback />} />);
-  await waitFor(() => expect(document.querySelector("img")).not.toBeNull());
+  await waitFor(() => expect(thirdPartyImage()).not.toBeNull());
 });
 
 it("keeps badges off when the region lookup fails", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("offline"); }));
   render(<DeferredFooterBadges fallback={<FooterBadgesFallback />} />);
   await settle();
-  expect(document.querySelector("img")).toBeNull();
+  expect(thirdPartyImage()).toBeNull();
 });
