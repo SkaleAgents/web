@@ -1,4 +1,5 @@
 import { render } from "@testing-library/react";
+import { existsSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { FooterBadgesFallback } from "@/components/footer-badges-fallback";
@@ -117,6 +118,7 @@ const oct17Hosts = [
 ];
 
 const oct19Images = ["launchboard.dev", "justsimple.tools", "freeai.run", "thetoolpicker.com", "aicavo.com", "getlaunchpod.com", "launchpadly.co", "vibetoyou.com", "smoltop.com", "aifinderplus.com", "aitrovex.com", "launch-list.org", "newtools.site"];
+const launchKoalaSrc = "https://launchkoala.com/brand-new/badges/launchkoala-featured-badge.svg";
 const oct19Links = ["aihuntbase.com", "mozolist.com", "toolsnap.ai", "aiforthat.co"];
 
 describe("FooterBadges 2026-10-19", () => {
@@ -131,8 +133,11 @@ describe("FooterBadges 2026-10-19", () => {
     for (const host of oct19Links) expect(link(host), host).toHaveLength(1);
     expect(link("adsly.io")[0].querySelector("img")?.getAttribute("src")).toBe("https://adsly.io/badges/adsly-badge-dark.svg");
     // Browsers with JS must not fetch these; they stall the first client navigation.
-    // Own-origin images (the Postmake badge) may be plain; every third-party image must stay in noscript.
-    for (const image of page.querySelectorAll('img[src^="http"]')) expect(image.closest("noscript"), image.getAttribute("src")!).not.toBeNull();
+    // Own-origin images (Postmake and the self-hosted audit badges) may be plain; every third-party image must stay in noscript, except the LaunchKoala snippet used as issued.
+    for (const image of page.querySelectorAll('img[src^="http"]')) {
+      if (image.getAttribute("src") === launchKoalaSrc) continue;
+      expect(image.closest("noscript"), image.getAttribute("src")!).not.toBeNull();
+    }
   });
 });
 
@@ -328,12 +333,12 @@ describe("FooterBadges", () => {
 
 describe("FooterBadges 2026-10-20 audit", () => {
   const added = [
-    "ai-webcatalog.space", "aisuperhub.io", "aitoolist.com", "aitoolsprime.com", "aiwebsite.run", "bestekitools.com", "comparateur-ia.com", "huntstartup.com",
+    "aisuperhub.io", "aitoolist.com", "aitoolsprime.com", "aiwebsite.run", "bestekitools.com", "comparateur-ia.com", "huntstartup.com",
     "launchfederation.com", "legit.show", "megalaun.ch", "outclimbed.com", "scrappystartups.com", "superlaun.ch", "thedevtoolsindex.com", "websitelaunches.com",
   ];
   const removed = ["allstartups.info", "bestofweb.site"];
 
-  it("links the 16 added directories once and drops the 2 dead ones", () => {
+  it("links the 15 added directories once and drops the 2 dead ones", () => {
     const page = new DOMParser().parseFromString(renderToStaticMarkup(<FooterBadges />), "text/html");
     const hosts = Array.from(page.querySelectorAll("a[href]")).map((link) => new URL(link.getAttribute("href")!).hostname.replace(/^www\./, ""));
 
@@ -400,7 +405,6 @@ const nov10 = [
   ["https://thesaasdir.com/product/skaleagents?ref=badge", "https://thesaasdir.com/badge/skaleagents.svg", "Featured on TheSaaSDir"],
   ["https://saasdirectorylist.com/launch/skaleagents", "https://saasdirectorylist.com/badge/skaleagents.svg?kind=listed&shape=standard&mode=light&size=m&v=2", "Listed on SaaS Directory List"],
   ["https://saasdirectorypro.com/launch/skaleagents", "https://saasdirectorypro.com/badge/skaleagents.svg?kind=listed&shape=standard&mode=light&size=m&v=2", "Listed on SaaS Directory Pro"],
-  ["https://ai-webcatalog.space/r/359856f8b457a9d7c0e7b293ccf30d1b", "https://ai-webcatalog.space/badges/badge-dark-en.svg", "Featured on AI Webcatalog"],
   ["https://easydofollow.dev/dev-tools/skaleagents", "https://easydofollow.dev/badge/easydofollow-badge-light.svg", "Featured on EasyDoFollow"],
   ["https://findly.tools/skaleagents?utm_source=skaleagents", "https://findly.tools/badges/findly-tools-badge-light.svg", "Featured on Findly.tools"],
   ["https://indiehustles.com", "https://indiehustles.com/badge/featured.svg", "Featured on IndieHustles"],
@@ -443,13 +447,15 @@ describe("FooterBadges 2026-11-10", () => {
 
 describe("FooterBadges 2026-12-09 audit", () => {
   const added = [
-    ["https://shiporsleep.com/", "https://shiporsleep.com/badges/listed-on-shiporsleep.svg", "Listed on ShipOrSleep"],
-    ["https://www.aitrove.ai", "https://www.aitrove.ai/images/aitrove-badge.svg", "Featured on AITrove"],
-    ["https://www.1ai.tools/developer/skaleagents", "https://www.1ai.tools/badges/light", "Featured on 1ai.tools"],
-    ["https://www.openaitoolshub.org/directory", "https://www.openaitoolshub.org/badges/oath-badge.svg", "Listed on OpenAIToolsHub"],
-    ["https://super-launch.app", "https://super-launch.app/badge/badge_dark.svg", "Featured on Super Launch"],
-    ["https://dayslaunch.com", "https://dayslaunch.com/badages-awards.svg", "Featured on Days Launch"],
-    ["https://aisaasdir.com/tools/skaleagents?ref=badge", "https://aisaasdir.com/badge.svg", "Featured on AI SaaS Dir"],
+    ["https://shiporsleep.com/", "/badges/shiporsleep.svg", "Listed on ShipOrSleep"],
+    ["https://www.aitrove.ai", "/badges/aitrove.svg", "Featured on AITrove"],
+    ["https://www.1ai.tools/developer/skaleagents", "/badges/1ai-tools.svg", "Featured on 1ai.tools"],
+    ["https://www.openaitoolshub.org/directory", "/badges/openaitoolshub.svg", "Listed on OpenAIToolsHub"],
+    ["https://super-launch.app", "/badges/super-launch-app.svg", "Featured on Super Launch"],
+    ["https://dayslaunch.com", "/badges/dayslaunch.svg", "Featured on Days Launch"],
+    ["https://aisaasdir.com/tools/skaleagents?ref=badge", "/badges/aisaasdir.svg", "Featured on AI SaaS Dir"],
+    ["https://launchbuff.com/products/skaleagents-tsa22n", "/badges/launchbuff.svg", "Featured on LaunchBuff"],
+    ["https://productfame.com", "/badges/productfame.svg", "Listed on ProductFame"],
   ] as const;
   const html = () => new DOMParser().parseFromString(renderToStaticMarkup(<FooterBadgesFallback />), "text/html");
 
@@ -462,6 +468,24 @@ describe("FooterBadges 2026-12-09 audit", () => {
       expect(matches[0].innerHTML, href).toContain(`alt="${alt}"`);
       expect(matches[0].getAttribute("rel") ?? "", href).not.toContain("nofollow");
     }
+  });
+
+  it("serves each audit badge as a plain, visible image outside noscript", () => {
+    const links = Array.from(html().querySelectorAll("a[href]"));
+    for (const [href, src] of added) {
+      const image = links.find((link) => link.getAttribute("href") === href)!.querySelector("img");
+      expect(image?.getAttribute("src"), href).toBe(src);
+      expect(image?.closest("noscript"), href).toBeNull();
+    }
+  });
+
+  it("serves the self-hosted badge files", () => {
+    for (const [, src] of added) expect(existsSync(`public${src}`), src).toBe(true);
+  });
+
+  it("drops the old AI Webcatalog link", () => {
+    const hosts = Array.from(html().querySelectorAll("a[href]")).map((a) => new URL(a.getAttribute("href")!).hostname);
+    expect(hosts).not.toContain("ai-webcatalog.space");
   });
 
   it("points LaunchBuff at the live listing and ProductFame at its root", () => {
@@ -483,5 +507,37 @@ describe("FooterBadges 2026-12-09 audit", () => {
     expect(image?.getAttribute("src")).toBe("/badges/postmake_badge_light.png");
     expect(image?.closest("noscript")).toBeNull();
     expect(image?.getAttribute("loading")).toBeNull();
+  });
+});
+
+describe("FooterBadges Launchdog and LaunchKoala", () => {
+  const html = () => new DOMParser().parseFromString(renderToStaticMarkup(<FooterBadgesFallback />), "text/html");
+
+  it("links Launchdog exactly as issued", () => {
+    const link = Array.from(html().querySelectorAll("a[href]")).filter((a) => a.getAttribute("href") === "https://launchdog.dev/");
+    expect(link).toHaveLength(1);
+    expect(link[0].textContent).toBe("Launched on Launchdog");
+    expect(link[0].getAttribute("target")).toBe("_blank");
+    expect(link[0].getAttribute("rel")).toBe("noopener");
+  });
+
+  it("serves the LaunchKoala snippet as a plain visible image in the initial HTML", () => {
+    const link = Array.from(html().querySelectorAll("a[href]")).filter((a) => a.getAttribute("href") === "https://launchkoala.com");
+    expect(link).toHaveLength(1);
+    expect(link[0].getAttribute("rel")).toBe("noopener");
+    expect(link[0].getAttribute("aria-label")).toBe("Featured on LaunchKoala");
+    const image = link[0].querySelector("img")!;
+    expect(image.getAttribute("src")).toBe(launchKoalaSrc);
+    expect(image.getAttribute("alt")).toBe("Featured on LaunchKoala");
+    expect(image.getAttribute("width")).toBe("240");
+    expect(image.getAttribute("height")).toBe("64");
+    expect(image.closest("noscript")).toBeNull();
+  });
+
+  it("renders both in the loaded slider too", () => {
+    const page = new DOMParser().parseFromString(renderToStaticMarkup(<FooterBadges />), "text/html");
+    const hrefs = Array.from(page.querySelectorAll("a[href]")).map((a) => a.getAttribute("href"));
+    expect(hrefs).toContain("https://launchdog.dev/");
+    expect(hrefs).toContain("https://launchkoala.com");
   });
 });

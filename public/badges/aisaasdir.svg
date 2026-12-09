@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="56" viewBox="0 0 220 56" role="img" aria-label="Featured on AI SaaS Dir">
+  <rect x="0.5" y="0.5" width="219" height="55" rx="12" fill="#ffffff" stroke="#e4e4e7"/>
+  <svg x="12" y="12" width="32" height="32" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#145ec1"/>
+  <g fill="#fff">
+  <rect x="120" y="120" width="120" height="120" rx="30"/>
+  <rect x="120" y="272" width="120" height="120" rx="30"/>
+  <rect x="272" y="272" width="120" height="120" rx="30"/>
+  </g>
+  <path fill="#fff" d="M332 106 C342.36 169.64 342.36 169.64 406 180 C342.36 190.36 342.36 190.36 332 254 C321.64 190.36 321.64 190.36 258 180 C321.64 169.64 321.64 169.64 332 106Z"/></svg>
+  <text x="54" y="23" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="9" font-weight="600" letter-spacing="0.9" fill="#71717a">FEATURED ON</text>
+  <text x="54" y="41" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">AI SaaS Dir</text>
+</svg>

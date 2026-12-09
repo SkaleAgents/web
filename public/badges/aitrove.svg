@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="54" viewBox="0 0 236 54" role="img" aria-label="Featured on AITrove">
+  <rect x="0.5" y="0.5" width="235" height="53" rx="10" fill="#14141f" stroke="#f5b301" stroke-width="1"/>
+  <text x="16" y="22" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#f5b301" letter-spacing="1.5">FEATURED ON</text>
+  <text x="16" y="41" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff">AITrove <tspan fill="#f5b301" font-size="14">★</tspan></text>
+  <text x="118" y="33" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8a8aa0" text-anchor="middle">1,100+ AI tools</text>
+  <text x="118" y="45" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8a8aa0" text-anchor="middle">aitrove.ai</text>
+</svg>
