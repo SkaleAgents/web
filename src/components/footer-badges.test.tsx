@@ -105,10 +105,10 @@ const oct13Hosts = [
 ];
 
 const oct15Hosts = [
-  "saaslineup.com", "domainrank.app", "noonlaunch.com", "lemonlaunch.dev", "indiestore.co", "launchai.tools", "bunny.directory", "alltoolsdirectory.com",
+  "saaslineup.com", "domainrank.app", "noonlaunch.com", "lemonlaunch.dev", "indiestore.co", "launchai.tools", "alltoolsdirectory.com",
   "tooluck.org", "aitoolslist.tools", "in-sla.org", "newwebdirectory.com", "nextlaunch.io", "launchbuck.com", "debutpin.com", "launchfinds.com",
   "startupfinds.com", "startupscrolls.com", "whatai.cc", "deepdhai.com", "navdh.com", "steeldirectory.net", "finetools.ai", "ontoplist.com",
-  "smartees.tech", "themicrosaasdir.com", "aitrustlist.com", "bestsky.tools", "outdr.lol", "seektool.ai", "adsly.io", "boostdomainrating.com",
+  "themicrosaasdir.com", "aitrustlist.com", "bestsky.tools", "outdr.lol", "seektool.ai", "adsly.io", "boostdomainrating.com",
 ];
 
 const oct17Hosts = [
@@ -116,7 +116,7 @@ const oct17Hosts = [
   "bestaitool.app", "wtai.cc", "thetoolpicker.com",
 ];
 
-const oct19Images = ["launchboard.dev", "justsimple.tools", "freeai.run", "thetoolpicker.com", "aicavo.com", "getlaunchpod.com", "launchpadly.co", "vibetoyou.com", "smoltop.com", "aifinderplus.com", "aitrovex.com", "directoryhunt.org", "launch-list.org", "newtools.site"];
+const oct19Images = ["launchboard.dev", "justsimple.tools", "freeai.run", "thetoolpicker.com", "aicavo.com", "getlaunchpod.com", "launchpadly.co", "vibetoyou.com", "smoltop.com", "aifinderplus.com", "aitrovex.com", "launch-list.org", "newtools.site"];
 const oct19Links = ["aihuntbase.com", "mozolist.com", "toolsnap.ai", "aiforthat.co"];
 
 describe("FooterBadges 2026-10-19", () => {
@@ -131,7 +131,8 @@ describe("FooterBadges 2026-10-19", () => {
     for (const host of oct19Links) expect(link(host), host).toHaveLength(1);
     expect(link("adsly.io")[0].querySelector("img")?.getAttribute("src")).toBe("https://adsly.io/badges/adsly-badge-dark.svg");
     // Browsers with JS must not fetch these; they stall the first client navigation.
-    for (const image of page.querySelectorAll("img")) expect(image.closest("noscript"), image.getAttribute("src")!).not.toBeNull();
+    // Own-origin images (the Postmake badge) may be plain; every third-party image must stay in noscript.
+    for (const image of page.querySelectorAll('img[src^="http"]')) expect(image.closest("noscript"), image.getAttribute("src")!).not.toBeNull();
   });
 });
 
@@ -355,7 +356,7 @@ describe("FooterBadges 2026-10-21 audit", () => {
   const listingHrefs = [
     "https://www.superlaun.ch/products/3509", "https://prolaunch.net/projects/skaleagents", "https://smollaunch.com/products/skaleagents",
     "https://twelve.tools/skaleagents", "https://wired.business/skaleagents", "https://neeed.directory/products/skaleagents",
-    "https://www.launch-list.org/product/skaleagents", "https://aifinderplus.com/item/skaleagents", "https://productfame.com/products/skaleagents",
+    "https://www.launch-list.org/product/skaleagents", "https://aifinderplus.com/item/skaleagents", "https://productfame.com",
     "https://bowora.com/skaleagents.com", "https://curlship.com/l/3742", "https://toolindex.net/tools/skaleagents",
   ];
 
@@ -437,5 +438,50 @@ describe("FooterBadges 2026-11-10", () => {
   it("no longer links the replaced root-level hrefs", () => {
     const hrefs = Array.from(new DOMParser().parseFromString(renderToStaticMarkup(<FooterBadgesFallback />), "text/html").querySelectorAll("a[href]")).map((a) => a.getAttribute("href"));
     for (const old of ["https://thesaasdir.com/", "https://sidehunt.io/", "https://wallof.tools/", "https://launchbuck.com/", "https://theaitoolsdir.com/"]) expect(hrefs, old).not.toContain(old);
+  });
+});
+
+describe("FooterBadges 2026-12-09 audit", () => {
+  const added = [
+    ["https://shiporsleep.com/", "https://shiporsleep.com/badges/listed-on-shiporsleep.svg", "Listed on ShipOrSleep"],
+    ["https://www.aitrove.ai", "https://www.aitrove.ai/images/aitrove-badge.svg", "Featured on AITrove"],
+    ["https://www.1ai.tools/developer/skaleagents", "https://www.1ai.tools/badges/light", "Featured on 1ai.tools"],
+    ["https://www.openaitoolshub.org/directory", "https://www.openaitoolshub.org/badges/oath-badge.svg", "Listed on OpenAIToolsHub"],
+    ["https://super-launch.app", "https://super-launch.app/badge/badge_dark.svg", "Featured on Super Launch"],
+    ["https://dayslaunch.com", "https://dayslaunch.com/badages-awards.svg", "Featured on Days Launch"],
+    ["https://aisaasdir.com/tools/skaleagents?ref=badge", "https://aisaasdir.com/badge.svg", "Featured on AI SaaS Dir"],
+  ] as const;
+  const html = () => new DOMParser().parseFromString(renderToStaticMarkup(<FooterBadgesFallback />), "text/html");
+
+  it("serves each added badge once in the initial HTML with its exact image and no nofollow", () => {
+    const links = Array.from(html().querySelectorAll("a[href]"));
+    for (const [href, src, alt] of added) {
+      const matches = links.filter((link) => link.getAttribute("href") === href);
+      expect(matches, href).toHaveLength(1);
+      expect(matches[0].innerHTML.replaceAll("&amp;", "&"), href).toContain(`src="${src}"`);
+      expect(matches[0].innerHTML, href).toContain(`alt="${alt}"`);
+      expect(matches[0].getAttribute("rel") ?? "", href).not.toContain("nofollow");
+    }
+  });
+
+  it("points LaunchBuff at the live listing and ProductFame at its root", () => {
+    const hrefs = Array.from(html().querySelectorAll("a[href]")).map((a) => a.getAttribute("href"));
+    expect(hrefs.filter((h) => h === "https://launchbuff.com/products/skaleagents-tsa22n")).toHaveLength(1);
+    for (const dead of ["https://launchbuff.com/products/skaleagents", "https://productfame.com/products/skaleagents"]) expect(hrefs, dead).not.toContain(dead);
+    expect(hrefs.filter((h) => h === "https://productfame.com")).toHaveLength(1);
+  });
+
+  it("drops the three dead directories", () => {
+    const hosts = Array.from(html().querySelectorAll("a[href]")).map((a) => new URL(a.getAttribute("href")!).hostname);
+    for (const dead of ["smartees.tech", "bunny.directory", "directoryhunt.org"]) expect(hosts, dead).not.toContain(dead);
+    expect(hosts).toContain("aitrovex.com");
+  });
+
+  it("serves the Postmake badge as a plain image from our own origin, not inside noscript", () => {
+    const link = Array.from(html().querySelectorAll("a[href]")).find((a) => a.getAttribute("href") === "https://postmake.io")!;
+    const image = link.querySelector("img");
+    expect(image?.getAttribute("src")).toBe("/badges/postmake_badge_light.png");
+    expect(image?.closest("noscript")).toBeNull();
+    expect(image?.getAttribute("loading")).toBeNull();
   });
 });
