@@ -18,6 +18,35 @@ export type PublicPost = {
 
 export const publicPosts: readonly PublicPost[] = [
   {
+    slug: "one-replica-means-one-point-of-failure-in-kubernetes",
+    title: "One replica means one point of failure in Kubernetes",
+    description: "A Deployment with one replica is down whenever its pod is. Run two or more, spread them, add a budget, then drain a node to prove traffic keeps flowing.",
+    date: "2027-01-11",
+    publishAt: "2027-01-11T10:08:00+06:00",
+    summary: "A Deployment with one replica is down whenever its one pod is, and a node drain does that on purpose. Two replicas on different nodes, plus a budget, keeps the service up. Draining a node proves it.",
+    sections: [
+      {
+        heading: "Two replicas is the floor, not the fix",
+        paragraphs: [
+          "A Deployment that doesn't set `replicas` runs one pod. So does `replicas: 1`. When that pod is evicted, crashes, or sits on a node you're about to patch, nothing serves traffic until the Deployment schedules a new pod and its readiness probe passes. That gap is the outage.",
+          "Going to two doesn't finish the job. Two pods on one node die together when the node does. Add `topologySpreadConstraints` or `podAntiAffinity` so the scheduler splits them across nodes, and a PodDisruptionBudget with `minAvailable: 1` so a drain can't evict both at once. Watch the reverse trap too: `minAvailable: 1` on a single pod makes the drain refuse to evict it, and the node never empties.",
+        ],
+      },
+      {
+        heading: "Prove it with a drain",
+        paragraphs: [
+          "On a test cluster, start a loop against the service. Find the node with `kubectl get pods -o wide`, then run `kubectl drain <node> --ignore-daemonsets --delete-emptydir-data`. With one replica the loop fails until the replacement is ready. With two on different nodes and a budget it keeps answering. Run `kubectl uncordon <node>` when you're done.",
+          "A review of the manifest finds the cause before you run the drill. Paste the Deployment into the single replica prompt, or run the SkaleAgents scanner on it. It flags a single workload replica with no autoscaler as medium, and a serving container with no readiness probe. It reads the files only. It can't see the replica count an autoscaler sets at runtime or how many nodes you have, so keep the drain as the proof.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/resources/kubernetes-single-point-of-failure-review", label: "Kubernetes single point of failure review" },
+      { href: "/resources/single-replica-review", label: "Single replica review" },
+      { href: "/mcp-config", label: "MCP config" },
+    ],
+  },
+  {
     slug: "a-connection-pool-of-one-queues-every-request",
     title: "A connection pool of 1 queues every request",
     description: "A pool capped at one connection makes every request wait for the one before it. Raise the number, then prove the second call no longer waits.",
