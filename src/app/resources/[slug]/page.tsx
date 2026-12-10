@@ -51,6 +51,25 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
       <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink">
         {resource.checklist.map((item) => <li key={item}>{item}</li>)}
       </ul>
+      {resource.limits ? (
+        <>
+          <h2 className="mt-10 text-lg font-semibold">What the review reads, and what it does not prove</h2>
+          <p className="mt-3 text-sm leading-relaxed text-ink-muted">{resource.limits}</p>
+        </>
+      ) : null}
+      {resource.links ? (
+        <>
+          <h2 className="mt-10 text-lg font-semibold">Tools to use with it</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+            {resource.links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="font-semibold text-ink hover:underline">{link.label}</Link>
+                <span className="text-ink-muted">: {link.note}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
       <div className="mt-10 flex flex-wrap items-start justify-between gap-4">
         <h2 className="text-lg font-semibold">{resource.promptTitle}</h2>
         <BotPromptActions

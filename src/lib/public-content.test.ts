@@ -6,7 +6,7 @@ import { publicResources, relatedResources } from "./public-resources";
 import { publicChecks } from "./public-checks";
 
 it("publishes free resources and blog posts in the sitemap, llms.txt, and markdown", async () => {
-  expect(new Set(publicResources.map((resource) => resource.slug)).size).toBe(11);
+  expect(new Set(publicResources.map((resource) => resource.slug)).size).toBe(12);
   expect(new Set(publicPosts.map((post) => post.slug)).size).toBe(15);
   expect(publishedPosts(new Date("2026-10-07T12:00:00+06:00"))).toHaveLength(4);
   expect(publishedPosts(new Date("2026-11-09T09:00:00+06:00")).some((post) => post.slug === "pull-request-target-checks-out-the-pr")).toBe(false);
@@ -80,7 +80,7 @@ it("publishes free resources and blog posts in the sitemap, llms.txt, and markdo
   const post = markdownDocument("/blog/what-a-cloud-review-actually-checks");
   expect(post).toContain("do not log into the account");
   expect(markdownDocument("/resources/dependency-cve-scan")).toContain("scan_dependencies");
-  for (const slug of ["single-replica-review", "public-database-review", "pre-deploy-reliability-review", "repeatable-review-notes", "open-ingress-rule-review", "ai-workload-cost-latency-review", "app-and-infra-review-checklist"]) {
+  for (const slug of ["single-replica-review", "public-database-review", "pre-deploy-reliability-review", "repeatable-review-notes", "open-ingress-rule-review", "ai-workload-cost-latency-review", "app-and-infra-review-checklist", "kubernetes-single-point-of-failure-review"]) {
     expect(markdownDocument(`/resources/${slug}`)).toContain("npx -y @skaleagents/swarm scan");
   }
   expect(markdownDocument("/resources/missing")).toBeNull();
@@ -98,6 +98,18 @@ it("keeps the pull_request_target post title within the 60 characters Ahrefs fla
 
 it("links the dependency CVE scan from a blog post so it has more than one inbound link", () => {
   expect(publicPosts.some((post) => post.links.some((link) => link.href === "/resources/dependency-cve-scan"))).toBe(true);
+});
+
+it("states what the Kubernetes single point of failure review reads and does not prove, and links the reviewers", () => {
+  const markdown = markdownDocument("/resources/kubernetes-single-point-of-failure-review");
+  expect(markdown).toContain("PodDisruptionBudget");
+  expect(markdown).toContain("podAntiAffinity");
+  expect(markdown).toContain("readiness probe");
+  expect(markdown).toContain("What the review reads, and what it does not prove");
+  expect(markdown).toContain("It does not prove the service survives one");
+  expect(markdown).toContain("https://skaleagents.com/bot-directory/01a1118c-8e3e-73ae-bd39-9fee3949f337");
+  expect(markdown).toContain("https://skaleagents.com/mcp-config");
+  expect(markdown).not.toContain("\u2014");
 });
 
 it("links every free resource to three other existing resources", () => {

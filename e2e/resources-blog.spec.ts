@@ -22,3 +22,13 @@ test("free resources and blog pages link through and open a prompt menu", async 
   await page.getByRole("link", { name: "Wildcard IAM review" }).click();
   await expect(page).toHaveURL(/\/resources\/wildcard-iam-review$/);
 });
+
+test("the Kubernetes single point of failure resource states its limits and links the reviewers", async ({ page }) => {
+  await page.goto("/resources/kubernetes-single-point-of-failure-review");
+  await expect(page.getByRole("heading", { level: 1, name: "Kubernetes single point of failure review" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What the review reads, and what it does not prove" })).toBeVisible();
+  await expect(page.getByText("It does not prove the service survives one")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Probe and limit reviewer" })).toHaveAttribute("href", "/bot-directory/01a1118c-8e3e-73ae-bd39-9fee3949f337");
+  await expect(page.getByRole("link", { name: "MCP config" })).toHaveAttribute("href", "/mcp-config");
+  await expect(page.getByRole("button", { name: "Actions" })).toBeVisible();
+});
