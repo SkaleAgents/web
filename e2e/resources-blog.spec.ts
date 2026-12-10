@@ -32,3 +32,10 @@ test("the Kubernetes single point of failure resource states its limits and link
   await expect(page.getByRole("link", { name: "MCP config" })).toHaveAttribute("href", "/mcp-config");
   await expect(page.getByRole("button", { name: "Actions" })).toBeVisible();
 });
+
+test("the linter comparison resource links the linter check lists", async ({ page }) => {
+  await page.goto("/resources/kubernetes-spof-linter-or-ai-review");
+  await expect(page.getByRole("heading", { level: 1, name: "Kubernetes SPOF check: linter or AI review" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "kube-score check list" })).toHaveAttribute("href", "https://github.com/zegl/kube-score/blob/master/README_CHECKS.md");
+  await expect(page.getByRole("link", { name: "Kubernetes single point of failure review" }).first()).toHaveAttribute("href", "/resources/kubernetes-single-point-of-failure-review");
+});
