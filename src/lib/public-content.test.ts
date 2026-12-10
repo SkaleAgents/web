@@ -6,7 +6,7 @@ import { publicResources, relatedResources } from "./public-resources";
 import { publicChecks } from "./public-checks";
 
 it("publishes free resources and blog posts in the sitemap, llms.txt, and markdown", async () => {
-  expect(new Set(publicResources.map((resource) => resource.slug)).size).toBe(12);
+  expect(new Set(publicResources.map((resource) => resource.slug)).size).toBe(13);
   expect(new Set(publicPosts.map((post) => post.slug)).size).toBe(15);
   expect(publishedPosts(new Date("2026-10-07T12:00:00+06:00"))).toHaveLength(4);
   expect(publishedPosts(new Date("2026-11-09T09:00:00+06:00")).some((post) => post.slug === "pull-request-target-checks-out-the-pr")).toBe(false);
@@ -80,7 +80,7 @@ it("publishes free resources and blog posts in the sitemap, llms.txt, and markdo
   const post = markdownDocument("/blog/what-a-cloud-review-actually-checks");
   expect(post).toContain("do not log into the account");
   expect(markdownDocument("/resources/dependency-cve-scan")).toContain("scan_dependencies");
-  for (const slug of ["single-replica-review", "public-database-review", "pre-deploy-reliability-review", "repeatable-review-notes", "open-ingress-rule-review", "ai-workload-cost-latency-review", "app-and-infra-review-checklist", "kubernetes-single-point-of-failure-review"]) {
+  for (const slug of ["single-replica-review", "public-database-review", "pre-deploy-reliability-review", "repeatable-review-notes", "open-ingress-rule-review", "ai-workload-cost-latency-review", "app-and-infra-review-checklist", "kubernetes-single-point-of-failure-review", "kubernetes-spof-linter-or-ai-review"]) {
     expect(markdownDocument(`/resources/${slug}`)).toContain("npx -y @skaleagents/swarm scan");
   }
   expect(markdownDocument("/resources/missing")).toBeNull();
@@ -110,6 +110,17 @@ it("states what the Kubernetes single point of failure review reads and does not
   expect(markdown).toContain("https://skaleagents.com/bot-directory/01a1118c-8e3e-73ae-bd39-9fee3949f337");
   expect(markdown).toContain("https://skaleagents.com/mcp-config");
   expect(markdown).not.toContain("\u2014");
+});
+
+it("compares Kubernetes linters honestly and keeps external reference links absolute", () => {
+  const markdown = markdownDocument("/resources/kubernetes-spof-linter-or-ai-review");
+  expect(markdown).toContain("kube-score");
+  expect(markdown).toContain("Polaris");
+  expect(markdown).toContain("KubeLinter");
+  expect(markdown).toContain("That is fewer rules than any of the three linters");
+  expect(markdown).toContain("(https://github.com/zegl/kube-score/blob/master/README_CHECKS.md)");
+  expect(markdown).not.toContain("https://skaleagents.comhttps");
+  expect(markdown).toContain("(https://skaleagents.com/resources/kubernetes-single-point-of-failure-review)");
 });
 
 it("links every free resource to three other existing resources", () => {
