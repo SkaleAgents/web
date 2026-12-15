@@ -7,7 +7,7 @@ import { publicChecks } from "./public-checks";
 
 it("publishes free resources and blog posts in the sitemap, llms.txt, and markdown", async () => {
   expect(new Set(publicResources.map((resource) => resource.slug)).size).toBe(13);
-  expect(new Set(publicPosts.map((post) => post.slug)).size).toBe(16);
+  expect(new Set(publicPosts.map((post) => post.slug)).size).toBe(17);
   expect(publishedPosts(new Date("2026-10-07T12:00:00+06:00"))).toHaveLength(4);
   expect(publishedPosts(new Date("2026-11-09T09:00:00+06:00")).some((post) => post.slug === "pull-request-target-checks-out-the-pr")).toBe(false);
   expect(publishedPosts(new Date("2026-11-16T09:40:00+06:00")).some((post) => post.slug === "dont-pipe-curl-to-bash")).toBe(false);
@@ -27,7 +27,7 @@ it("publishes free resources and blog posts in the sitemap, llms.txt, and markdo
   }
   expect(new Set(clocks).size).toBe(clocks.length);
   const latest = new Date(Math.max(...publicPosts.flatMap((post) => post.publishAt ? [Date.parse(post.publishAt)] : [])));
-  expect(publishedPosts(latest)).toHaveLength(16);
+  expect(publishedPosts(latest)).toHaveLength(17);
   const cvePost = publicPosts.find((post) => post.slug === "scan-dependencies-for-cves");
   const cveOpens = new Date(cvePost?.publishAt ?? "");
   expect(postMarkdown("scan-dependencies-for-cves", new Date(cveOpens.getTime() - 1000))).toBeNull();
@@ -36,6 +36,10 @@ it("publishes free resources and blog posts in the sitemap, llms.txt, and markdo
   const scannerOpens = new Date(scannerPost?.publishAt ?? "");
   expect(postMarkdown("which-dependency-scanner-should-you-use", new Date(scannerOpens.getTime() - 1000))).toBeNull();
   expect(postMarkdown("which-dependency-scanner-should-you-use", scannerOpens)).toContain("--ignore-registry-errors");
+  const publicDbPost = publicPosts.find((post) => post.slug === "dont-leave-a-database-publicly-accessible");
+  const publicDbOpens = new Date(publicDbPost?.publishAt ?? "");
+  expect(postMarkdown("dont-leave-a-database-publicly-accessible", new Date(publicDbOpens.getTime() - 1000))).toBeNull();
+  expect(postMarkdown("dont-leave-a-database-publicly-accessible", publicDbOpens)).toContain("publicly_accessible = true");
   const memoryLimit = publicPosts.find((post) => post.slug === "set-a-memory-limit");
   const memoryLimitOpens = new Date(memoryLimit?.publishAt ?? "");
   const beforeMemoryLimit = new Date(memoryLimitOpens.getTime() - 1000);
