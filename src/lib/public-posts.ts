@@ -18,6 +18,35 @@ export type PublicPost = {
 
 export const publicPosts: readonly PublicPost[] = [
   {
+    slug: "dont-leave-a-database-publicly-accessible",
+    title: "Don't leave a database publicly accessible",
+    description: "One line, publicly_accessible = true, can put a database on the internet. Find it in a Terraform change, flip it, and check the security group and subnet too.",
+    date: "2027-01-18",
+    publishAt: "2027-01-18T10:19:00+06:00",
+    summary: "A database with publicly_accessible = true can be reached from the internet. The line is easy to find in a diff, and it isn't the only thing that opens the door.",
+    sections: [
+      {
+        heading: "Search the diff for publicly_accessible = true",
+        paragraphs: [
+          "In Terraform, `publicly_accessible = true` on an `aws_db_instance` asks for a public address on the database. Search the change for it before you merge. Set it to `false` and reach the database from inside the network, through a VPN, a bastion host, or a private connection from the app.",
+          "I put that line in a throwaway `bad.tf` and ran `npx -y @skaleagents/swarm scan bad.tf --fail-on high`. It reported `HIGH DB001 Database publicly accessible` and exited 1. With the line set to `false` it found nothing and exited 0. The check reads the text you give it, and it covers Terraform, CloudFormation, Kubernetes, Pulumi YAML, a Pulumi program, and Docker Compose.",
+        ],
+      },
+      {
+        heading: "Then read the group and the subnet",
+        paragraphs: [
+          "The flag is one way in. A security group that opens 5432 or 3306 to `0.0.0.0/0` is another, and so is a subnet whose route table sends `0.0.0.0/0` to an internet gateway. Flipping the flag and leaving those alone doesn't close the path. Read the database, the group and the route together, which is what the public database review checklist does.",
+          "Know what the scan can't see. I set `publicly_accessible = var.public` and it found nothing, because the value is computed outside the text. The same limit applies to a setting that lives in another module or a console click. No finding doesn't prove the database is private, so check the real setting in your cloud console or CLI after you apply.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/checks/public-database", label: "Public database check" },
+      { href: "/resources/public-database-review", label: "Public database review" },
+      { href: "/resources/open-ingress-rule-review", label: "Open ingress rule review" },
+    ],
+  },
+  {
     slug: "one-replica-means-one-point-of-failure-in-kubernetes",
     title: "One replica means one point of failure in Kubernetes",
     description: "A Deployment with one replica is down whenever its pod is. Run two or more, spread them, add a budget, then drain a node to prove traffic keeps flowing.",
