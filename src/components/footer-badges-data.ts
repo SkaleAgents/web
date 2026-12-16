@@ -376,6 +376,8 @@ export const pendingDirectoryBadges: DirectoryBadgeEntry[] = [
   { name: "ProductFame", href: "https://productfame.com", src: "https://productfame.com/badges/featured-light.svg", width: 245, height: 54, alt: "Listed on ProductFame", title: "ProductFame", rel: "noopener noreferrer", displayWidth: 153.6, plain: true },
   // The LaunchKoala snippet is used as issued: its own hotlinked image, a plain visible <img>. With ProductFame and Days Launch (their verifiers reject self-hosted copies), these are the only remote images served before cookie consent.
   { name: "LaunchKoala", href: "https://launchkoala.com", src: "https://launchkoala.com/brand-new/badges/launchkoala-featured-badge.svg", width: 240, height: 64, alt: "Featured on LaunchKoala", ariaLabel: "Featured on LaunchKoala", rel: "noopener", displayWidth: 144, plain: true },
+  // ShapelessAI supplied a styled HTML badge with a remote logo. Its link and rel are kept as issued; the badge is one self-hosted image, so no third-party request happens before cookie consent.
+  { name: "ShapelessAI", href: "https://shapelessai.com/ai-tools/skaleagents?utm_source=skaleagents.com", src: "/badges/shapelessai.svg", width: 216, height: 56, alt: "SkaleAgents - Featured on ShapelessAI", title: "SkaleAgents - Featured on ShapelessAI", rel: "nofollow noopener noreferrer", displayWidth: 148, plain: true },
 ];
 
 export const directoryBadgeEntries: DirectoryBadgeEntry[] = [

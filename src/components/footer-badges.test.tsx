@@ -550,3 +550,24 @@ describe("FooterBadges Launchdog and LaunchKoala", () => {
     expect(hrefs).toContain("https://launchkoala.com");
   });
 });
+
+describe("FooterBadges ShapelessAI", () => {
+  const href = "https://shapelessai.com/ai-tools/skaleagents?utm_source=skaleagents.com";
+  const link = (markup: string) => Array.from(new DOMParser().parseFromString(markup, "text/html").querySelectorAll("a[href]")).filter((a) => a.getAttribute("href") === href);
+
+  it("serves the badge once in the initial HTML with the issued href and nofollow rel, and a visible own-origin image", () => {
+    const matches = link(renderToStaticMarkup(<FooterBadgesFallback />));
+    expect(matches).toHaveLength(1);
+    expect(matches[0].getAttribute("rel")).toBe("nofollow noopener noreferrer");
+    expect(matches[0].getAttribute("target")).toBe("_blank");
+    expect(matches[0].getAttribute("title")).toBe("SkaleAgents - Featured on ShapelessAI");
+    const image = matches[0].querySelector("img")!;
+    expect(image.getAttribute("src")).toBe("/badges/shapelessai.svg");
+    expect(image.closest("noscript")).toBeNull();
+    expect(existsSync("public/badges/shapelessai.svg")).toBe(true);
+  });
+
+  it("keeps the same link in the loaded slider", () => {
+    expect(link(renderToStaticMarkup(<FooterBadges />)).length).toBeGreaterThan(0);
+  });
+});
