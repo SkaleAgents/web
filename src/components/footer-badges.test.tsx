@@ -88,7 +88,7 @@ const requestedLinks = [
 ] as const;
 
 const oct12Hosts = [
-  "devtool.io", "wallof.tools", "backlinkhubs.com", "launchandloop.com", "mossai.org", "launchsoar.com", "zplatform.ai", "spacerrapps.com",
+  "devtool.io", "wallof.tools", "backlinkhubs.com", "launchandloop.com", "mossai.org", "launchsoar.com", "zplatform.ai",
   "topaitoolsreview.com", "marketingdb.live", "directorycritic.info", "ai-findr.com", "publishyoursaas.com", "tap4ai.org",
   "popwebtools.com", "spotstartups.com", "toollisted.com", "toolsify.ai", "launchvoid.com", "toolsclaw.com", "dofollow.tools",
   "launchnest.io", "launchpadly.co", "ainewtool.site", "saasgrow.ai", "saasaur.com", "leanvibe.io", "stackledge.com", "appstackbuilder.com",
@@ -113,7 +113,7 @@ const oct15Hosts = [
 ];
 
 const oct17Hosts = [
-  "directory.getseoo.com", "launchelion.com", "saasearch.io", "swipetolaunch.com", "toolquix.com",
+  "directory.getseoo.com", "saasearch.io", "swipetolaunch.com", "toolquix.com",
   "bestaitool.app", "wtai.cc", "thetoolpicker.com",
 ];
 
@@ -146,12 +146,12 @@ describe("FooterBadges 2026-10-19", () => {
 });
 
 const nov3Hosts = [
-  "francesaas.fr", "hiproducty.com", "abizdirectory.com", "aidreamhub.com", "bricklaun.ch", "dirpilot.com", "effecthub.net", "indieshowcase.io",
+  "francesaas.fr", "abizdirectory.com", "aidreamhub.com", "bricklaun.ch", "dirpilot.com", "effecthub.net", "indieshowcase.io",
   "launchbison.com", "launchstag.com", "norohunt.com", "producthot.com", "productwill.com", "sameproduct.com", "shipnlaunch.com", "startupog.com", "top4ai.com", "launchbuff.com",
 ];
 
 describe("FooterBadges 2026-11-03", () => {
-  it("links each of the 18 directories added on 2026-11-03 exactly once", () => {
+  it("links each of the 17 directories still live from 2026-11-03 exactly once", () => {
     const page = new DOMParser().parseFromString(renderToStaticMarkup(<FooterBadges />), "text/html");
     const hosts = Array.from(page.querySelectorAll("a[href]")).map((link) => new URL(link.getAttribute("href")!).hostname.replace(/^www\./, ""));
 
@@ -160,7 +160,7 @@ describe("FooterBadges 2026-11-03", () => {
 });
 
 describe("FooterBadges", () => {
-  it("links each of the 10 directories added on 2026-10-17 exactly once", () => {
+  it("links each of the 9 directories still live from 2026-10-17 exactly once", () => {
     const page = new DOMParser().parseFromString(renderToStaticMarkup(<FooterBadges />), "text/html");
     const hosts = Array.from(page.querySelectorAll("a[href]")).map((link) => new URL(link.getAttribute("href")!).hostname.replace(/^www\./, ""));
 
@@ -191,7 +191,7 @@ describe("FooterBadges", () => {
     for (const host of oct13Hosts) expect(hosts.filter((h) => h === host), host).toHaveLength(1);
   });
 
-  it("links each of the 35 directories added on 2026-10-12 exactly once", () => {
+  it("links each of the 34 directories still live from 2026-10-12 exactly once", () => {
     const page = new DOMParser().parseFromString(renderToStaticMarkup(<FooterBadges />), "text/html");
     const hosts = Array.from(page.querySelectorAll("a[href]")).map((link) => new URL(link.getAttribute("href")!).hostname.replace(/^www\./, ""));
 
@@ -569,5 +569,15 @@ describe("FooterBadges ShapelessAI", () => {
 
   it("keeps the same link in the loaded slider", () => {
     expect(link(renderToStaticMarkup(<FooterBadges />)).length).toBeGreaterThan(0);
+  });
+});
+
+describe("FooterBadges 2026-12-22 dead directories", () => {
+  const dead = ["spacerrapps.com", "launchelion.com", "hiproducty.com"];
+
+  it("serves none of the dead directories in the initial HTML or the loaded slider", () => {
+    for (const markup of [renderToStaticMarkup(<FooterBadgesFallback />), renderToStaticMarkup(<FooterBadges />)]) {
+      for (const host of dead) expect(markup.toLowerCase(), host).not.toContain(host);
+    }
   });
 });
