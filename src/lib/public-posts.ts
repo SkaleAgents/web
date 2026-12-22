@@ -18,6 +18,35 @@ export type PublicPost = {
 
 export const publicPosts: readonly PublicPost[] = [
   {
+    slug: "what-0-0-0-0-0-in-an-ingress-rule-opens",
+    title: "What 0.0.0.0/0 in an ingress rule really opens",
+    description: "0.0.0.0/0 in an ingress rule lets any IPv4 address try the port. Read the port range and what sits behind it, then narrow the source before you merge.",
+    date: "2027-01-25",
+    publishAt: "2027-01-25T09:46:00+06:00",
+    summary: "An ingress rule with 0.0.0.0/0 accepts traffic from any IPv4 address. How bad that is depends on the port and on what is attached to the group, and both are usually in the same change.",
+    sections: [
+      {
+        heading: "Read the port range before the CIDR",
+        paragraphs: [
+          "`cidr_blocks = [\"0.0.0.0/0\"]` means any IPv4 source. The IPv6 version is `::/0`. In an `ingress` block, look at `from_port` and `to_port` next. 443 on a load balancer is usually the point. 22 is SSH, 3389 is Remote Desktop, 5432 is Postgres and 3306 is MySQL, and none of those needs the whole internet. A protocol of `\"-1\"` means every protocol and every port.",
+          "Then find what uses the group. A rule only matters if something behind it can be reached, so check whether the instance or database has a public address and whether its subnet routes to an internet gateway. If it can't be reached today, the rule is still waiting for the day someone moves it. Replace the open range with the CIDR of your VPN or office, or allow the app's security group as the source.",
+        ],
+      },
+      {
+        heading: "Scan the file, then know what it missed",
+        paragraphs: [
+          "I put a port 22 rule open to `0.0.0.0/0` in a throwaway `a.tf` and ran `npx -y @skaleagents/swarm scan a.tf --fail-on high`. It reported `HIGH NET001 Broad network exposure` and exited 1. With the source set to `10.0.0.0/16` it found nothing and exited 0. It also flagged `::/0`, and an `aws_vpc_security_group_ingress_rule` with `cidr_ipv4` open on 5432. An egress rule to `0.0.0.0/0` passed.",
+          "It doesn't judge the port for you. The same rule on 443 was flagged too, so a public web listener needs a person to say it's on purpose. When I replaced the list with `var.allowed`, it found nothing, because the value isn't in the text. No finding doesn't prove the network is private. After you apply, read the live rules in your cloud console or CLI.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/checks/public-network-access", label: "Public network access check" },
+      { href: "/resources/open-ingress-rule-review", label: "Open ingress rule review" },
+      { href: "/blog/dont-leave-a-database-publicly-accessible", label: "Don't leave a database publicly accessible" },
+    ],
+  },
+  {
     slug: "dont-leave-a-database-publicly-accessible",
     title: "Don't leave a database publicly accessible",
     description: "One line, publicly_accessible = true, can put a database on the internet. Find it in a Terraform change, flip it, and check the security group and subnet too.",

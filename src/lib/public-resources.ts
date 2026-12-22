@@ -435,7 +435,7 @@ const relatedSlugs: Record<string, readonly string[]> = {
   "wildcard-iam-review": ["public-exposure-review", "container-privilege-review", "repeatable-review-notes"],
   "container-privilege-review": ["public-exposure-review", "wildcard-iam-review", "single-replica-review"],
   "dependency-cve-scan": ["repeatable-review-notes", "pre-deploy-reliability-review", "open-ingress-rule-review"],
-  "single-replica-review": ["kubernetes-single-point-of-failure-review", "pre-deploy-reliability-review", "public-database-review"],
+  "single-replica-review": ["kubernetes-single-point-of-failure-review", "pre-deploy-reliability-review", "ai-workload-cost-latency-review"],
   "kubernetes-single-point-of-failure-review": ["kubernetes-spof-linter-or-ai-review", "single-replica-review", "pre-deploy-reliability-review"],
   "kubernetes-spof-linter-or-ai-review": ["kubernetes-single-point-of-failure-review", "single-replica-review", "pre-deploy-reliability-review"],
   "public-database-review": ["open-ingress-rule-review", "public-exposure-review", "pre-deploy-reliability-review"],
