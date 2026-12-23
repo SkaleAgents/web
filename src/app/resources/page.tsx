@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { publicResourcePath, publicResources } from "@/lib/public-resources";
 
-export const metadata: Metadata = pageMetadata({ path: "/resources", title: "Free resources | SkaleAgents", description: "Checklists and prompts for public exposure, wildcard IAM, and container privilege. Copy one or open it in your assistant. No account required." });
+export const metadata: Metadata = pageMetadata({ path: "/resources", title: "Free infrastructure review checklists | SkaleAgents", description: "Free checklists and prompts for open ports, public databases, wildcard IAM, single replicas, and dependency CVEs. Run them in Claude or ChatGPT, no account." });
 
 export default function ResourcesPage() {
   const itemList = {

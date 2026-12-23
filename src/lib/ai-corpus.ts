@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { homeFaqs } from "./home-faq";
 import { planBlurbs } from "./plan-blurbs";
 import { catalogProducts } from "./product-catalog-data";
+import { guidesForCheck } from "./check-guides";
 import { publicCheckPath, publicChecks } from "./public-checks";
 import { publicResourcePath, publicResources, resourceMarkdown, resourcesIndexMarkdown } from "./public-resources";
 import { blogIndexMarkdown, postMarkdown, publicPostPath, publishedPosts } from "./public-posts";
@@ -179,6 +180,7 @@ function document(title: string, body: string[]): string {
 function checkMarkdown(slug: string): string | null {
   const check = publicChecks.find((item) => item.slug === slug);
   if (!check) return null;
+  const guides = guidesForCheck(check);
   return document(check.title, [
     check.looksFor,
     "",
@@ -202,6 +204,7 @@ function checkMarkdown(slug: string): string | null {
     check.example,
     "```",
     "",
+    ...(guides.length ? ["## Related guides", "", ...guides.map((guide) => link(guide.title, guide.path, guide.summary)), ""] : []),
     "Reading this page does not submit infrastructure. The HTML page is https://skaleagents.com" + publicCheckPath(check) + ".",
   ]);
 }

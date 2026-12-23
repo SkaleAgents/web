@@ -4,9 +4,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import { articleJsonLd, jsonLd } from "@/lib/json-ld";
 
-const description = "Connect the AI you already use. It checks your application and your infrastructure, then tells you what to change.";
+const description = "Add the SkaleAgents MCP server to Cursor, Claude Code, Claude Desktop, ChatGPT, or Codex, then review infrastructure files from your editor.";
 
-export const metadata: Metadata = pageMetadata({ path: "/mcp-config", title: "MCP config | SkaleAgents", description });
+export const metadata: Metadata = pageMetadata({ path: "/mcp-config", title: "MCP server setup for infrastructure review | SkaleAgents", description });
 
 export default function McpConfigPage() {
   return <main className="space-y-8">
