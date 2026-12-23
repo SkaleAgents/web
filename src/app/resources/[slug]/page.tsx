@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const path = publicResourcePath(resource);
   return pageMetadata({
     path,
-    title: `${resource.title} | SkaleAgents`,
-    description: resource.summary,
+    title: `${resource.searchTitle ?? resource.title} | SkaleAgents`,
+    description: resource.searchDescription ?? resource.summary,
     pad: "A free SkaleAgents checklist and prompt you can copy.",
   });
 }

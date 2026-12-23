@@ -7,9 +7,9 @@ import { SITE } from "@/lib/site-url";
 
 export const revalidate = 300;
 
-const description = "Read community prompts for infrastructure review and copy them into your assistant. No account required.";
+const description = "Free DevOps prompts for reviewing infrastructure. Copy one into Claude, ChatGPT, or another assistant and paste the file to check. No account required.";
 
-export const metadata: Metadata = pageMetadata({ path: "/prompts", title: "Prompt library | SkaleAgents", description });
+export const metadata: Metadata = pageMetadata({ path: "/prompts", title: "DevOps prompt library | SkaleAgents", description });
 
 export default async function PromptsPage() {
   const initialPrompts = await loadCommunityPrompts();

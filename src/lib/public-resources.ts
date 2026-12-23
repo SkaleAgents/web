@@ -2,6 +2,9 @@ export type PublicResource = {
   slug: string;
   published: string;
   title: string;
+  /** Title tag and meta description, when search words differ from the heading. */
+  searchTitle?: string;
+  searchDescription?: string;
   summary: string;
   audience: string;
   outcome: string;
@@ -101,7 +104,9 @@ Skip formatting. Skip findings you cannot point at in the text.`,
     slug: "dependency-cve-scan",
     published: "2026-11-04",
     title: "Dependency CVE scan",
-    summary: "A checklist and prompt for finding known CVEs in the exact package versions your lockfiles pin.",
+    searchTitle: "Dependency vulnerability scan checklist",
+    searchDescription: "Scan npm, pnpm, yarn, Composer, pip, or Go lockfiles for known vulnerabilities with one free command, then fix the CVEs that have a patched version.",
+    summary: "A checklist and prompt for finding known vulnerabilities (CVEs) in the exact package versions your lockfiles pin.",
     audience: "You ship an app with npm, pnpm, yarn, Composer, pip, or Go dependencies and want to know which pinned versions have a published advisory.",
     outcome: "Each vulnerable package with its CVE, severity, and the fixed version, plus a daily check that catches advisories published after you merge.",
     checklist: [

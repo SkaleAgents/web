@@ -29,7 +29,11 @@ describe("pageMetadata for published content", () => {
     for (const check of publicChecks) expectValid(publicCheckPath(check), check.title, check.looksFor, `A SkaleAgents ${check.area} review check: the input it needs and what a result does not prove.`);
   });
   it("does the same for every resource", () => {
-    for (const resource of publicResources) expectValid(publicResourcePath(resource), resource.title, resource.summary, "A free SkaleAgents checklist and prompt you can copy.");
+    for (const resource of publicResources) expectValid(publicResourcePath(resource), resource.searchTitle ?? resource.title, resource.searchDescription ?? resource.summary, "A free SkaleAgents checklist and prompt you can copy.");
+  });
+  it("keeps resource title tags at 60 characters or fewer and names vulnerabilities on the dependency scan", () => {
+    for (const resource of publicResources) expect(`${resource.searchTitle ?? resource.title} | SkaleAgents`.length, resource.slug).toBeLessThanOrEqual(60);
+    expect(publicResources.find((resource) => resource.slug === "dependency-cve-scan")?.searchTitle).toMatch(/dependency vulnerability scan/i);
   });
   it("does the same for every post", () => {
     for (const post of publicPosts) expectValid(publicPostPath(post), post.title, post.description, "A short SkaleAgents note on reviewing infrastructure.");
