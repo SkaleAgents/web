@@ -11,8 +11,8 @@ afterEach(() => {
 });
 
 const region = (required: boolean) => vi.stubGlobal("fetch", vi.fn(async () => Response.json({ required })));
-// The LaunchKoala, ProductFame and Days Launch images are used as issued (hotlinked, plain <img>), so they are the only third-party images served before consent.
-const thirdPartyImage = () => document.querySelector('img[src^="http"]:not([src^="https://launchkoala.com/"]):not([src^="https://productfame.com/"]):not([src^="https://dayslaunch.com/"])');
+// The LaunchKoala, ProductFame, Days Launch and Hype Star images are used as issued (hotlinked, plain <img>), so they are the only third-party images served before consent.
+const thirdPartyImage = () => document.querySelector('img[src^="http"]:not([src^="https://launchkoala.com/"]):not([src^="https://productfame.com/"]):not([src^="https://dayslaunch.com/"]):not([src^="https://hypestar.org/"])');
 const settle = () => act(() => new Promise(resolve => setTimeout(resolve, 20)));
 
 it("loads no third-party badge images in Europe until the visitor accepts", async () => {

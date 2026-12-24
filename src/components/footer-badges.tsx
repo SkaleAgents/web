@@ -1,6 +1,7 @@
 "use client";
 
 import { directoryBadgeEntries, directoryLinks } from "@/components/footer-badges-data";
+import { HypeStarBadge } from "@/components/hypestar-badge";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 
@@ -174,7 +175,7 @@ export function FooterBadges() {
         <div className="footer-badge-track" style={clientReady ? undefined : { animation: "none" }}>
           {(clientReady ? [false, true] : [false]).map((duplicate) => (
             <div key={String(duplicate)} className="footer-badge-group" aria-hidden={duplicate ? true : undefined}>
-              {directoryBadgeEntries.map((badge) => (
+              {directoryBadgeEntries.map((badge) => badge.variant === "hypestar" ? <HypeStarBadge key={badge.href} tabIndex={duplicate ? -1 : undefined} /> : (
                 <a key={badge.href} href={badge.href} target="_blank" rel={badge.rel} title={badge.title} aria-label={badge.ariaLabel} tabIndex={duplicate ? -1 : undefined} style={badge.variant === "bowora" ? { display: "inline-flex", alignItems: "center", gap: 10, width: 170, height: 50, backgroundColor: "#fff", color: "#000", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif", padding: "8px 14px", borderRadius: 8, textDecoration: "none", border: "1px solid #E8E8E8" } : badge.variant === "ainexfinder" ? { display: "inline-flex", alignItems: "center", gap: 10, padding: "10px 14px", background: "#7150E6", border: "1px solid #6347D1", borderRadius: 10, textDecoration: "none", fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif", lineHeight: 1 } : badge.variant === "agentwise" ? { display: "inline-flex", width: 200, height: 48 } : badge.variant === "launchai" ? { display: "inline-flex", alignItems: "center", gap: 10, boxSizing: "border-box", height: 56, padding: "10px 13px", border: "1px solid #1f2a24", borderRadius: 6, background: "#f8f8f6", color: "#17211b", fontFamily: "Arial, Helvetica, sans-serif", textDecoration: "none" } : { width: badge.displayWidth }} data-topaitools4u-badge={badge.name === "TopAITools4U" ? "verified-listing" : undefined} data-launchai-badge={badge.variant === "launchai" ? "featured" : undefined}>
                   {badge.variant === "agenthunter" ? <AgentHunterBadge /> : badge.variant === "ainexfinder" ? <AInexfinderBadge /> : badge.variant === "bowora" ? <BoworaBadge /> : badge.variant === "agentwise" ? <AgentWiseBadge /> : badge.variant === "devtool" ? <DevToolBadge /> : badge.variant === "launchsoar" ? <LaunchSoarBadge /> : badge.variant === "launchvoid" ? <LaunchVoidBadge /> : badge.variant === "ufind" ? <UfindBadge /> : badge.variant === "launchai" ? <LaunchAIBadge /> : <BadgeImage name={badge.name} src={badge.src} width={badge.width} height={badge.height} alt={badge.alt} loading={badge.loading} decoding={badge.decoding} imageStyle={badge.imageStyle} />}
                 </a>

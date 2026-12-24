@@ -327,6 +327,12 @@ a.directory-pill:hover { color: var(--ink); text-decoration: underline; }
   object-fit: contain;
 }
 
+/* The slider sizes every image; Hype Star keeps its issued 140 by 24. */
+.footer-badge-group .hypestar-badge__image {
+  width: 140px;
+  height: 24px;
+}
+
 .footer-badge-slider:hover .footer-badge-track,
 .footer-badge-slider:focus-within .footer-badge-track {
   animation-play-state: paused;
