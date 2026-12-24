@@ -122,7 +122,7 @@ const launchKoalaSrc = "https://launchkoala.com/brand-new/badges/launchkoala-fea
 const productFameSrc = "https://productfame.com/badges/featured-light.svg";
 const daysLaunchSrc = "https://dayslaunch.com/badages-awards.svg";
 // Directory images that must be hotlinked as issued and so are served plain, before consent.
-const hotlinkedPlainSrcs = [launchKoalaSrc, productFameSrc, daysLaunchSrc];
+const hotlinkedPlainSrcs = [launchKoalaSrc, productFameSrc, daysLaunchSrc, "https://hypestar.org/badges/support-hype-star-auto-v2.svg"];
 const oct19Links = ["aihuntbase.com", "mozolist.com", "toolsnap.ai", "aiforthat.co"];
 
 describe("FooterBadges 2026-10-19", () => {
@@ -137,7 +137,7 @@ describe("FooterBadges 2026-10-19", () => {
     for (const host of oct19Links) expect(link(host), host).toHaveLength(1);
     expect(link("adsly.io")[0].querySelector("img")?.getAttribute("src")).toBe("https://adsly.io/badges/adsly-badge-dark.svg");
     // Browsers with JS must not fetch these; they stall the first client navigation.
-    // Own-origin images (Postmake and the self-hosted audit badges) may be plain; every third-party image must stay in noscript, except the LaunchKoala, ProductFame and Days Launch images used as issued.
+    // Own-origin images (Postmake and the self-hosted audit badges) may be plain; every third-party image must stay in noscript, except the LaunchKoala, ProductFame, Days Launch and Hype Star images used as issued.
     for (const image of page.querySelectorAll('img[src^="http"]')) {
       if (hotlinkedPlainSrcs.includes(image.getAttribute("src")!)) continue;
       expect(image.closest("noscript"), image.getAttribute("src")!).not.toBeNull();
@@ -579,5 +579,30 @@ describe("FooterBadges 2026-12-22 dead directories", () => {
     for (const markup of [renderToStaticMarkup(<FooterBadgesFallback />), renderToStaticMarkup(<FooterBadges />)]) {
       for (const host of dead) expect(markup.toLowerCase(), host).not.toContain(host);
     }
+  });
+});
+
+describe("FooterBadges Hype Star", () => {
+  const href = "https://hypestar.org/?utm_source=supporter_badge&utm_medium=referral&utm_campaign=hype_star_badge";
+  const links = (markup: string) => Array.from(new DOMParser().parseFromString(markup, "text/html").querySelectorAll("a[href]")).filter((a) => a.getAttribute("href") === href);
+
+  it("serves the issued snippet once in the initial HTML, as a plain image with nofollow", () => {
+    const matches = links(renderToStaticMarkup(<FooterBadgesFallback />));
+    expect(matches).toHaveLength(1);
+    expect(matches[0].getAttribute("class")).toBe("hypestar-badge hypestar-badge--auto");
+    expect(matches[0].getAttribute("data-hypestar-theme")).toBe("auto");
+    expect(matches[0].getAttribute("target")).toBe("_blank");
+    expect(matches[0].getAttribute("rel")).toBe("noopener nofollow");
+    const image = matches[0].querySelector("img")!;
+    expect(image.closest("noscript")).toBeNull();
+    expect(Object.fromEntries(Array.from(image.attributes, (a) => [a.name, a.value]))).toEqual({
+      class: "hypestar-badge__image", src: "https://hypestar.org/badges/support-hype-star-auto-v2.svg", alt: "Verified", width: "140", height: "24", loading: "lazy", decoding: "async",
+    });
+  });
+
+  it("keeps the same link and nofollow in the loaded slider", () => {
+    const matches = links(renderToStaticMarkup(<FooterBadges />));
+    expect(matches.length).toBeGreaterThan(0);
+    for (const link of matches) expect(link.getAttribute("rel")).toBe("noopener nofollow");
   });
 });

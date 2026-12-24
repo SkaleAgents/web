@@ -1,4 +1,5 @@
 import { directoryBadgeEntries, directoryLinks } from "@/components/footer-badges-data";
+import { HypeStarBadge } from "@/components/hypestar-badge";
 
 export function FooterBadgesFallback() {
   return (
@@ -7,7 +8,7 @@ export function FooterBadgesFallback() {
         <p className="font-medium">Find us on</p>
       </div>
       <div className="flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-ink-muted">
-        {directoryBadgeEntries.map((badge) => (
+        {directoryBadgeEntries.map((badge) => badge.variant === "hypestar" ? <HypeStarBadge key={badge.href} /> : (
           <a key={badge.href} href={badge.href} target="_blank" rel={badge.rel} title={badge.title} aria-label={badge.ariaLabel}>
             {/* Real <img> in the served HTML for directory crawlers; <noscript> stops browsers fetching ~180 images that stall the first navigation. */}
             {/* eslint-disable @next/next/no-img-element */}

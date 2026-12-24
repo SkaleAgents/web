@@ -164,11 +164,11 @@ export type DirectoryBadgeEntry = {
   rel?: string;
   displayWidth: number;
   ariaLabel?: string;
-  variant?: "agenthunter" | "ainexfinder" | "bowora" | "agentwise" | "devtool" | "launchsoar" | "launchvoid" | "ufind" | "launchai";
+  variant?: "agenthunter" | "ainexfinder" | "bowora" | "agentwise" | "devtool" | "launchsoar" | "launchvoid" | "ufind" | "launchai" | "hypestar";
   loading?: "eager" | "lazy" | null;
   decoding?: "async" | "auto" | "sync" | null;
   imageStyle?: CSSProperties;
-  /** Render a plain, visible <img> in the server HTML for badge checkers that ignore <noscript>. Use only for self-hosted images: remote ones must wait for cookie consent, except the LaunchKoala, ProductFame and Days Launch images, which their directories require to be hotlinked as issued. */
+  /** Render a plain, visible <img> in the server HTML for badge checkers that ignore <noscript>. Use only for self-hosted images: remote ones must wait for cookie consent, except the LaunchKoala, ProductFame, Days Launch and Hype Star images, which their directories require to be hotlinked as issued. */
   plain?: boolean;
 };
 
@@ -378,6 +378,8 @@ export const pendingDirectoryBadges: DirectoryBadgeEntry[] = [
 ];
 
 export const directoryBadgeEntries: DirectoryBadgeEntry[] = [
+  // First in the row so it is on screen when the slider starts. Its markup is the issued snippet, in hypestar-badge.tsx.
+  { name: "Hype Star", href: "https://hypestar.org/?utm_source=supporter_badge&utm_medium=referral&utm_campaign=hype_star_badge", src: "https://hypestar.org/badges/support-hype-star-auto-v2.svg", displayWidth: 140, variant: "hypestar" },
   ...directoryBadges.map(([name, href, src, width, height]) => ({
     name,
     href,
