@@ -606,3 +606,19 @@ describe("FooterBadges Hype Star", () => {
     for (const link of matches) expect(link.getAttribute("rel")).toBe("noopener nofollow");
   });
 });
+
+describe("FooterBadges StartupOG", () => {
+  const href = "https://startupog.com/products/skaleagents";
+
+  it("links the product page once with nofollow and the issued image", () => {
+    for (const markup of [renderToStaticMarkup(<FooterBadgesFallback />), renderToStaticMarkup(<FooterBadges />)]) {
+      const page = new DOMParser().parseFromString(markup, "text/html");
+      const link = page.querySelector(`a[href="${href}"]`)!;
+      expect(link.getAttribute("rel")).toBe("noopener nofollow");
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(markup).toContain('alt="SkaleAgents featured on StartupOG"');
+      expect(markup).toContain('src="https://startupog.com/startupog-badge-wide.webp"');
+      expect(page.querySelector('a[href="https://startupog.com"]')).toBeNull();
+    }
+  });
+});
