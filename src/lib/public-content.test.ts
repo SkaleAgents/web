@@ -7,7 +7,7 @@ import { publicChecks } from "./public-checks";
 
 it("publishes free resources and blog posts in the sitemap, llms.txt, and markdown", async () => {
   expect(new Set(publicResources.map((resource) => resource.slug)).size).toBe(13);
-  expect(new Set(publicPosts.map((post) => post.slug)).size).toBe(18);
+  expect(new Set(publicPosts.map((post) => post.slug)).size).toBe(19);
   expect(publishedPosts(new Date("2026-10-07T12:00:00+06:00"))).toHaveLength(4);
   expect(publishedPosts(new Date("2026-11-09T09:00:00+06:00")).some((post) => post.slug === "pull-request-target-checks-out-the-pr")).toBe(false);
   expect(publishedPosts(new Date("2026-11-16T09:40:00+06:00")).some((post) => post.slug === "dont-pipe-curl-to-bash")).toBe(false);
@@ -27,7 +27,7 @@ it("publishes free resources and blog posts in the sitemap, llms.txt, and markdo
   }
   expect(new Set(clocks).size).toBe(clocks.length);
   const latest = new Date(Math.max(...publicPosts.flatMap((post) => post.publishAt ? [Date.parse(post.publishAt)] : [])));
-  expect(publishedPosts(latest)).toHaveLength(18);
+  expect(publishedPosts(latest)).toHaveLength(19);
   const cvePost = publicPosts.find((post) => post.slug === "scan-dependencies-for-cves");
   const cveOpens = new Date(cvePost?.publishAt ?? "");
   expect(postMarkdown("scan-dependencies-for-cves", new Date(cveOpens.getTime() - 1000))).toBeNull();
@@ -40,6 +40,10 @@ it("publishes free resources and blog posts in the sitemap, llms.txt, and markdo
   const publicDbOpens = new Date(publicDbPost?.publishAt ?? "");
   expect(postMarkdown("dont-leave-a-database-publicly-accessible", new Date(publicDbOpens.getTime() - 1000))).toBeNull();
   expect(postMarkdown("dont-leave-a-database-publicly-accessible", publicDbOpens)).toContain("publicly_accessible = true");
+  const iamSlug = "find-action-star-in-an-iam-policy";
+  const iamOpens = new Date(publicPosts.find((post) => post.slug === iamSlug)?.publishAt ?? "");
+  expect(postMarkdown(iamSlug, new Date(iamOpens.getTime() - 1000))).toBeNull();
+  expect(postMarkdown(iamSlug, iamOpens)).toContain("aws_iam_policy_document");
   const ingressSlug = "what-0-0-0-0-0-in-an-ingress-rule-opens";
   const ingressOpens = new Date(publicPosts.find((post) => post.slug === ingressSlug)?.publishAt ?? "");
   expect(postMarkdown(ingressSlug, new Date(ingressOpens.getTime() - 1000))).toBeNull();
