@@ -18,6 +18,35 @@ export type PublicPost = {
 
 export const publicPosts: readonly PublicPost[] = [
   {
+    slug: "find-action-star-in-an-iam-policy",
+    title: "Find Action: \"*\" in an IAM policy before you merge",
+    description: "Action: \"*\" allows every AWS action the statement can reach. Search the diff for it, check Resource next, and know which Terraform form a scan can miss.",
+    date: "2027-02-01",
+    publishAt: "2027-02-01T09:58:00+06:00",
+    summary: "An Allow statement with \"Action\": \"*\" grants every action on whatever Resource names. It's one short line in a diff, and it's easy to approve.",
+    sections: [
+      {
+        heading: "Search for the star, then read Resource",
+        paragraphs: [
+          "In JSON you're looking for `\"Action\": \"*\"` or `\"Action\": [\"*\"]`. In a Terraform `aws_iam_policy_document` it's `actions = [\"*\"]`. Read `Effect` first, because a `Deny` with a star takes access away. On an `Allow`, look at `Resource` next. `\"*\"` there too means every action on every resource, which is administrator access.",
+          "Then ask what the code calls. A job that reads one bucket needs `s3:GetObject` on that bucket's objects, not `*`. Service wildcards like `s3:*` are narrower and still include deleting buckets. Some actions can't be limited to one resource, so a lone `Resource: \"*\"` isn't automatically wrong. If you don't know the calls, ask the author before you guess a list.",
+        ],
+      },
+      {
+        heading: "Scan the file, then search it anyway",
+        paragraphs: [
+          "I ran `npx -y @skaleagents/swarm scan policy.json --fail-on high` (version 0.12.2) on a policy that allowed `\"*\"`. It reported `HIGH IAM001 Wildcard permission detected` and exited 1. It did the same for a policy written with `jsonencode` or a heredoc inside a `.tf` file. A `Deny` with a star passed, and so did `s3:*` and `s3:GetObject` with `Resource: \"*\"`.",
+          "It reported no findings for `actions = [\"*\"]` inside an `aws_iam_policy_document` data block, and exited 0. So don't read a clean run as proof. Run `grep -rniE 'actions?\\b.*\"\\*\"' .` over the change, and open any list that's split across lines. A scan reads the text you give it. It doesn't know what the role can do in your account, including what other attached policies grant.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/checks/wildcard-iam-permissions", label: "Wildcard IAM permissions check" },
+      { href: "/resources/wildcard-iam-review", label: "Wildcard IAM review" },
+      { href: "/blog/replace-permissions-write-all", label: "Replace permissions: write-all in GitHub Actions" },
+    ],
+  },
+  {
     slug: "what-0-0-0-0-0-in-an-ingress-rule-opens",
     title: "What 0.0.0.0/0 in an ingress rule really opens",
     description: "0.0.0.0/0 in an ingress rule lets any IPv4 address try the port. Read the port range and what sits behind it, then narrow the source before you merge.",
