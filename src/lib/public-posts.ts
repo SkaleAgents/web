@@ -20,7 +20,7 @@ export const publicPosts: readonly PublicPost[] = [
   {
     slug: "find-action-star-in-an-iam-policy",
     title: "Find Action: \"*\" in an IAM policy before you merge",
-    description: "Action: \"*\" allows every AWS action the statement can reach. Search the diff for it, check Resource next, and know which Terraform form a scan can miss.",
+    description: "Action: \"*\" allows every AWS action the statement can reach. Search the diff for it, check Resource next, and know what a clean scan leaves out.",
     date: "2027-02-01",
     publishAt: "2027-02-01T09:58:00+06:00",
     summary: "An Allow statement with \"Action\": \"*\" grants every action on whatever Resource names. It's one short line in a diff, and it's easy to approve.",
@@ -35,8 +35,8 @@ export const publicPosts: readonly PublicPost[] = [
       {
         heading: "Scan the file, then search it anyway",
         paragraphs: [
-          "I ran `npx -y @skaleagents/swarm scan policy.json --fail-on high` (version 0.12.2) on a policy that allowed `\"*\"`. It reported `HIGH IAM001 Wildcard permission detected` and exited 1. It did the same for a policy written with `jsonencode` or a heredoc inside a `.tf` file. A `Deny` with a star passed, and so did `s3:*` and `s3:GetObject` with `Resource: \"*\"`.",
-          "It reported no findings for `actions = [\"*\"]` inside an `aws_iam_policy_document` data block, and exited 0. So don't read a clean run as proof. Run `grep -rniE 'actions?\\b.*\"\\*\"' .` over the change, and open any list that's split across lines. A scan reads the text you give it. It doesn't know what the role can do in your account, including what other attached policies grant.",
+          "I ran `npx -y @skaleagents/swarm scan policy.json --fail-on high` (version 0.12.3) on a policy that allowed `\"*\"`. It reported `HIGH IAM001 Wildcard permission detected` and exited 1. It did the same for `actions = [\"*\"]` in an `aws_iam_policy_document` block, and for a policy written with `jsonencode`. A `Deny` with a star passed.",
+          "Don't read a clean run as proof. In a JSON policy it let `s3:*` through, though it flagged the same wildcard in Terraform. It found nothing for `actions = var.a` with no value in the file. Run `grep -rniE 'actions?\\b.*\"\\*\"' .` over the change, and open any list that's split across lines. A scan reads the text you give it. It doesn't know what the role can do in your account, including what other attached policies grant.",
         ],
       },
     ],
